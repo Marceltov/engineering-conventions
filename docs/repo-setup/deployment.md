@@ -66,6 +66,8 @@ A named volume sits inside Docker's own directory, so a backup of the server's d
 - **`.env.example` lists every variable** with a comment: what it does, its default, whether it is required. The server's `.env` is a copy of it, filled in, readable only by its owner (`chmod 600`), every value also in the password manager ([Every secret in the password manager](secrets.md)), never committed (`.gitignore`: `.env*` and `!.env.example`).
 - **A copy of `.env.example` starts as it is.** A variable whose empty value would override the image's default (`DATA_DIR`, `PORT`), and an example block that is only valid when complete (an OIDC provider), stays commented out until it is filled in.
 - **Deploy and update:** put the two files in a folder on the server, then `docker compose pull && docker compose up -d`. An image watcher (Watchtower) on the server may do the same on its schedule. A server that shouldn't follow `main` pins a version tag (`:X.Y`) instead.
+- **A risky update is rehearsed on a copy of the data.** One that migrates a database or moves the sign-in: back the databases up with SQLite's `.backup`, start the new image beside the running one on a copy of them with `--network none`, compare the row counts, open the pages, and only then deploy. Keep the old image under a tag of its own: after a migration, going back needs both the backup and the old image.
+- **A deploy is checked signed in.** `/health` and the sign-in page say nothing about the pages behind it. The rehearsal opens them with a session row from the copy, signed with a throwaway secret so that the cookie is worth nothing on the real instance. What wasn't opened signed in is named when the deploy is reported.
 - **In front:** a reverse proxy terminates TLS; the app's public address (`PUBLIC_URL`) is the proxy's.
 - **Files that change together:** the app's config module, `.env.example` and the configuration docs. `compose.yaml` doesn't list variables, so a new setting doesn't touch it.
 
@@ -76,9 +78,11 @@ A named volume sits inside Docker's own directory, so a backup of the server's d
 - A committed `.env`; a variable the app reads that `.env.example` doesn't list.
 - An `.env.example` whose unchanged copy overrides the image's defaults or keeps the app from starting.
 - Deploying an image that didn't pass CI.
+- Calling a deploy done after checking only `/health` and signed-out pages.
+- A migration whose first run on real data is the deploy.
 - Data that can't be rebuilt in a named volume or in a container's writable layer.
 - A publish workflow separate from the tests, or `packages: write` on more than the image job.
 
 ## Reference
 
-questlog (Marceltov/questlog#15: `compose.yaml` with `env_file`, `.env.example` as the server's template); freundebuch (the image published by CI on every push to `main`). The storage rule is applied in the deployed stacks; the sample `compose.yaml` files in the application repositories still have to follow.
+questlog (Marceltov/questlog#15: `compose.yaml` with `env_file`, `.env.example` as the server's template); freundebuch (the image published by CI on every push to `main`). The rehearsal and the signed-in check: a private app's two deploys on 2026-11-30; the first was checked only signed out, and its account page was broken for any session a day old. The storage rule is applied in the deployed stacks; the sample `compose.yaml` files in the application repositories still have to follow.
