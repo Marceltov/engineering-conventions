@@ -25,7 +25,15 @@ Better Auth is an open-source (MIT) library that runs in the app's process: acco
 - **A refused sign-in says why.** A provider that refuses a sign-in sends `error` (and optionally `error_description`) back to the callback, and Better Auth passes
   it on to `errorCallbackURL` as `?error=`. The sign-in page shows that code and the server logs it with the provider's name, so a misconfigured provider
   shows in the app's own logs, not only in the provider's.
-- **Pages:** Better Auth ships none. The app builds its sign-in and consent pages in its own design, against Better Auth's client.
+- **Pages:** Better Auth ships none. A Next.js app takes the sign-in, consent and account pages from [next-app-kit](next-app-kit.md) and dresses them; any other app builds them in its own design, against Better Auth's client.
+- **Some calls need a fresh session.** `listSessions` and adding a passkey answer 403 `SESSION_NOT_FRESH` once the session is a day old (`session.freshAge`), while a session lives for weeks. A page that opens with any session never depends on such a call; an action that needs one says "sign out and in again" in words.
+- **Test with an old session.** Every test that signs in has a session seconds old, so it can't see this: on 2026-11-30 an account page passed every test and failed for everyone who hadn't signed in that day. One test per signed-in page ages its session first:
+
+    ```ts
+    const { adapter } = await auth.$context;
+    const where = [{ field: "userId", value: userId }];
+    await adapter.updateMany({ model: "session", where, update: { createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000) } });
+    ```
 
 ## Rules out
 
@@ -33,8 +41,9 @@ Better Auth is an open-source (MIT) library that runs in the app's process: acco
 - The `bearer` or `device-authorization` plugin.
 - Plain-text magic links or codes; telemetry turned on.
 - Better Auth's tables in the app's data file.
+- A signed-in page tested only with a session made seconds before, or one that can't open with an old session.
 - A failed provider sign-in that ends on a generic error and leaves no line in the app's log.
 
 ## Reference
 
-questlog ADR 0004 (sign-in with Better Auth, in its own SQLite file); noticebox ADR 0002 (several providers, an email allowlist, API tokens).
+next-app-kit (Marceltov/next-app-kit#22: the account page with an old session); questlog ADR 0004 (sign-in with Better Auth, in its own SQLite file); noticebox ADR 0002 (several providers, an email allowlist, API tokens).

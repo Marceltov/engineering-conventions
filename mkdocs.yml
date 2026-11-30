@@ -15,6 +15,7 @@ nav:
   - Where engineering-conventions is going: roadmap.md
   - Architecture:
       - MCP first, one domain layer: architecture/mcp-first.md
+      - MCP server for another app's API: architecture/mcp-for-another-apps-api.md
       - One gate for every read: architecture/one-gate-for-every-read.md
       - One field list for every surface: architecture/one-field-list.md
       - One data layer, the tenant in one place: architecture/data-layer.md
@@ -34,6 +35,7 @@ nav:
       - Where a repository lives: repo-setup/where-a-repo-lives.md
       - Architecture decisions: repo-setup/adrs.md
       - Issues and ideas: repo-setup/issues-and-ideas.md
+      - Closing keywords stay in their repository: repo-setup/closing-keywords.md
       - Documentation site: repo-setup/docs-site.md
       - Docs live with the code: repo-setup/docs-live-with-the-code.md
       - Diagrams: repo-setup/diagrams.md
@@ -54,6 +56,7 @@ nav:
       - Next.js app: stacks/nextjs.md
       - SQLite: stacks/sqlite.md
       - Better Auth: stacks/better-auth.md
+      - next-app-kit: stacks/next-app-kit.md
       - mcp-login-oauth: stacks/mcp-login-oauth.md
       - Python and FastMCP: stacks/python.md
   - Working with Claude:
