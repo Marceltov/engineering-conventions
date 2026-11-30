@@ -15,6 +15,7 @@ nav:
   - Where engineering-conventions is going: roadmap.md
   - Architecture:
       - MCP first, one domain layer: architecture/mcp-first.md
+      - MCP server for another app's API: architecture/mcp-for-another-apps-api.md
       - One gate for every read: architecture/one-gate-for-every-read.md
       - One field list for every surface: architecture/one-field-list.md
       - One data layer, the tenant in one place: architecture/data-layer.md
@@ -37,6 +38,7 @@ nav:
       - Closing keywords stay in their repository: repo-setup/closing-keywords.md
       - Documentation site: repo-setup/docs-site.md
       - Docs live with the code: repo-setup/docs-live-with-the-code.md
+      - A service does not know where it runs: repo-setup/a-service-does-not-know-where-it-runs.md
       - Diagrams: repo-setup/diagrams.md
       - Charts: repo-setup/charts.md
       - Dependabot with auto-merge: repo-setup/dependabot.md
@@ -55,11 +57,13 @@ nav:
       - Next.js app: stacks/nextjs.md
       - SQLite: stacks/sqlite.md
       - Better Auth: stacks/better-auth.md
+      - next-app-kit: stacks/next-app-kit.md
       - mcp-login-oauth: stacks/mcp-login-oauth.md
       - Python and FastMCP: stacks/python.md
   - Working with Claude:
       - Working rules for Claude sessions: claude/session-rules.md
       - Using the Claude Code plugin: plugin.md
+      - Long-running data jobs: claude/long-running-data-jobs.md
       - Publishing a plugin to the marketplace: claude/marketplace.md
 
 theme:

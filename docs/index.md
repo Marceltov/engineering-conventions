@@ -28,6 +28,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 **Architecture**
 
 - [MCP first, one domain layer](architecture/mcp-first.md): MCP, REST and the web pages call the same framework-free domain layer; every tool result carries `guidance`.
+- [MCP server for another app's API](architecture/mcp-for-another-apps-api.md): tools generated from the app's OpenAPI spec with `FastMCP.from_openapi`, toolsets and a never-exposed list, guidance in the server instructions; hand-written only without a spec.
 - [One gate for every read](architecture/one-gate-for-every-read.md): privacy, scoping or spoilers are one function every read goes through.
 - [One field list for every surface](architecture/one-field-list.md): a domain object's fields are listed once; MCP, REST, `openapi.json` and the checks are built from that list.
 - [One data layer, the tenant in one place](architecture/data-layer.md): only the data layer talks to the database; a scope from the session applies the tenant, never each query.
@@ -38,10 +39,10 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 
 - [Language and internationalization](code/language.md): code, logs and docs in English; every UI built for several languages, one copy module per language, in Next.js through `app/[lang]` and a proxy rewrite; a one-language content site keeps its prose in its pages.
 - [Accessibility](code/accessibility.md): WCAG 2.2 AA, never colour alone, colour-blind safe palettes, keyboard and screen readers, reduced motion.
-- [Icons](code/icons.md): lucide through one icons module, always next to a word, arrows too (no `↗` characters); Material's icons on docs sites; the project's mark drawn for it.
-- [HTTPS clients trust the OS certificate store](code/https-clients.md): `truststore`, not certifi's bundle.
+- [Icons](code/icons.md): lucide through one icons module, always next to a word, centred on its text's capitals on one baseline, arrows too (no `↗` characters); Material's icons on docs sites; the project's mark drawn for it.
+- [HTTPS clients trust the OS certificate store](code/https-clients.md): `truststore`, not certifi's bundle; `node --use-system-ca`, not Node's own list.
 - [Formatting and linting](code/formatting.md): 160 columns everywhere; Prettier, and Ruff for Python, from shared config files; CI checks.
-- [Shared code lives once](code/shared-code-lives-once.md): code needed in a second package moves into the shared package and both use it; never copied, never an underscore name imported across packages.
+- [Shared code lives once](code/shared-code-lives-once.md): code needed in a second package moves into the shared package and both use it; never copied, never an underscore name imported across packages; inside a package, a check written twice becomes one named guard or wrapper.
 - [Tests keep their data in temporary directories](code/tests-temp-dirs.md): the test setup points the data directory at a temporary one for every test; nothing writes the app's real data directory.
 
 **Repository setup**
@@ -54,12 +55,13 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Closing keywords stay in their repository](repo-setup/closing-keywords.md): `Closes #n` only for the same repository; work elsewhere is listed under "Sent upstream:", never after `fixes`.
 - [Documentation site](repo-setup/docs-site.md): Material for MkDocs on GitHub Pages, each site with its own design; short READMEs.
 - [Docs live with the code](repo-setup/docs-live-with-the-code.md): setup, deployment and pitfalls in the repository, changed in the same pull request; a wiki keeps concepts and pointers.
+- [A service does not know where it runs](repo-setup/a-service-does-not-know-where-it-runs.md): a service's repository says what it needs and offers; server, address, proxy and sign-in live in the deploy repository.
 - [Diagrams](repo-setup/diagrams.md): sequences, flows and structures as small Mermaid diagrams, in the site's palette, with a sentence of reading.
 - [Charts](repo-setup/charts.md): numbers drawn as charts from the data the page holds, with the table kept as the table view.
 - [Dependabot with auto-merge](repo-setup/dependabot.md): small bumps merge once CI is green.
 - [Releases](repo-setup/releases.md): a version tag builds the image and the release; its notes live only on GitHub.
 - [Security setup](repo-setup/security.md): private reports, secret and code scanning, a daily audit, and an SBOM and provenance on every release; `SECURITY.md` says it.
-- [Contributor licence agreement](repo-setup/cla.md): a product repository whose licence may change takes the Apache ICLA by pull request comment, enforced by a workflow; permissive libraries need none.
+- [Contributor licence agreement](repo-setup/cla.md): every non-permissive product repository takes the Apache ICLA by pull request comment, enforced by a workflow; permissive libraries need none.
 - [Deploying with Docker Compose](repo-setup/deployment.md): the server runs the published image from `compose.yaml` and one `.env` file; nothing is built there, and data that must survive is a bind mount.
 - [Mail on a product's domain](repo-setup/mail.md): one catch-all mailbox people read, role addresses as aliases; the app logs in as that mailbox and sends from its own alias; SPF, DKIM, DMARC.
 - [Operator pages](repo-setup/operator-pages.md): imprint, privacy, terms and pricing words as the operator's Markdown files named by settings; public texts in `stacks`, contracts in `legal`, the operator guide on the internal docs site.
@@ -72,11 +74,12 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 **Working with Claude**
 
 - [Working rules for Claude sessions](claude/session-rules.md): small tool output, narrow reads and searches, no unasked subagents, short replies, process checks that can't match themselves; in every session from its start.
+- [Long-running data jobs](claude/long-running-data-jobs.md): large moves, copies and reindexes run in the service that owns the data, from a detached wrapper on the nearest layer that survives a redeploy, resumable, with a log and a status command.
 - [Publishing a plugin to the marketplace](claude/marketplace.md): pinned by commit, shipped by bumping `version`, and the plugin starts the marketplace's pin itself.
 
 **Stacks**
 
-- [Next.js app](stacks/nextjs.md), [SQLite](stacks/sqlite.md), [Better Auth](stacks/better-auth.md), [mcp-login-oauth](stacks/mcp-login-oauth.md), [Python and FastMCP](stacks/python.md).
+- [Next.js app](stacks/nextjs.md), [SQLite](stacks/sqlite.md), [Better Auth](stacks/better-auth.md), [next-app-kit](stacks/next-app-kit.md) (sign-in, tokens, MCP, REST, migrations and their pages from one library, never copied), [mcp-login-oauth](stacks/mcp-login-oauth.md), [Python and FastMCP](stacks/python.md).
 
 ## How a page reads
 
