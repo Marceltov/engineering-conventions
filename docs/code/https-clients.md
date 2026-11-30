@@ -48,7 +48,7 @@ fi
 - **The flag on the command, not in `NODE_OPTIONS`** of the server's `.env`, where an unchanged copy could lose it.
 - **One check per project:** the CI smoke test reads the image's command (`docker inspect --format '{{json .Config.Cmd}}'`) for `--use-system-ca`. The running process can't be asked: Next.js renames its process title.
 
-
+## Rules out
 
 - Relying on certifi's bundle, or shipping a PEM file and pointing `SSL_CERT_FILE` at it.
 - `verify=False` as a default or as the fix for a certificate error.
