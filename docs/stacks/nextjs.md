@@ -8,6 +8,7 @@ One process and one image is what self-hosting on one server needs: nothing else
 
 ## How
 
+- **Infrastructure from [next-app-kit](next-app-kit.md):** sign-in, API tokens, the MCP endpoint, REST, migrations and the sign-in, consent and account pages come from the kit; the app never copies them. Look in the kit before writing infrastructure.
 - **Layout:** `app/` (pages and route handlers), `components/`, `backend/` (domain, framework-free, imported through `backend/index.ts`), `docs/`, `e2e/`.
 - **Pinned exactly:** `next`, `eslint-config-next` and the MCP SDK carry exact versions, not ranges; they move together through one Dependabot group. Next.js has breaking changes between minors: check `node_modules/next/dist/docs/` before relying on a remembered API.
 - **Scripts:** `dev`, `build`, `start`, `lint` (ESLint with the boundary rule and `eslint-config-prettier`), `format` and `format:check` (Prettier, [Formatting and linting](../code/formatting.md)), `typecheck` (`next typegen && tsc --noEmit`), `test` (Vitest), `test:e2e` (Playwright), `generate` (OpenAPI from the route table, committed).
@@ -17,7 +18,8 @@ One process and one image is what self-hosting on one server needs: nothing else
 - **Logs:** `pino`, structured, English, never a token, a form or a person's details.
 - **Image:** multi-stage Dockerfile, `output: "standalone"`, a distroless Node runtime, a `HEALTHCHECK` on `/health`, data in `DATA_DIR` on one volume. The Node major lives in `.nvmrc` and the Dockerfile and moves by hand, in both at once.
 - **Config:** env vars `<APP>_*` except `PUBLIC_URL`, `DATA_DIR`, `PORT`, `TZ`; `backend/config.ts`, `.env.example` and the configuration docs change together; `compose.yaml` reads one `.env` file ([Deploying with Docker Compose](../repo-setup/deployment.md)).
-- **Sign-in:** Better Auth, see [Sign-in](../architecture/sign-in.md).
+- **Sign-in:** Better Auth through the kit, see [Sign-in](../architecture/sign-in.md).
+- **Languages:** pages under `app/[lang]/`, the language picked in `proxy.ts` and added in a rewrite, never in the URL; see [Language and internationalization](../code/language.md).
 
 ## Rules out
 
