@@ -20,11 +20,15 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 !!! note "The repository wins"
     A repository's own `CLAUDE.md`, values page and ADRs override these conventions where they differ. A repository that follows them says so in its `CLAUDE.md`: "Follows Marceltov/engineering-conventions; the rules here win where they differ."
 
+!!! note "Applied in the project's context"
+    Before applying a convention, look at the project: what it is (an app, a plugin for another product, a library, a script), where it runs and what it is built with. A page applies where its reason holds for that project; a stack page applies to that stack only; what a host product prescribes (a plugin's layout, its manifest, its dependency file) wins over a page. A convention left out is named once, with its reason, in the project's `CLAUDE.md` or an ADR ([V7](values.md#v7-applied-in-the-projects-context)).
+
 ## The conventions
 
 **Architecture**
 
 - [MCP first, one domain layer](architecture/mcp-first.md): MCP, REST and the web pages call the same framework-free domain layer; every tool result carries `guidance`.
+- [MCP server for another app's API](architecture/mcp-for-another-apps-api.md): tools generated from the app's OpenAPI spec with `FastMCP.from_openapi`, toolsets and a never-exposed list, guidance in the server instructions; hand-written only without a spec.
 - [One gate for every read](architecture/one-gate-for-every-read.md): privacy, scoping or spoilers are one function every read goes through.
 - [One field list for every surface](architecture/one-field-list.md): a domain object's fields are listed once; MCP, REST, `openapi.json` and the checks are built from that list.
 - [One data layer, the tenant in one place](architecture/data-layer.md): only the data layer talks to the database; a scope from the session applies the tenant, never each query.
@@ -48,6 +52,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Where a repository lives](repo-setup/where-a-repo-lives.md): a named product has its own org and image namespace; new projects start under the personal account.
 - [Architecture decisions](repo-setup/adrs.md): MADR files in `docs/adr/`.
 - [Issues and ideas](repo-setup/issues-and-ideas.md): open issues are work we mean to do; ideas for later are discussions in _Ideas_.
+- [Closing keywords stay in their repository](repo-setup/closing-keywords.md): `Closes #n` only for the same repository; work elsewhere is listed under "Sent upstream:", never after `fixes`.
 - [Documentation site](repo-setup/docs-site.md): Material for MkDocs on GitHub Pages, each site with its own design; short READMEs.
 - [Docs live with the code](repo-setup/docs-live-with-the-code.md): setup, deployment and pitfalls in the repository, changed in the same pull request; a wiki keeps concepts and pointers.
 - [Diagrams](repo-setup/diagrams.md): sequences, flows and structures as small Mermaid diagrams, in the site's palette, with a sentence of reading.
@@ -56,11 +61,11 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Releases](repo-setup/releases.md): a version tag builds the image and the release; its notes live only on GitHub.
 - [Security setup](repo-setup/security.md): private reports, secret and code scanning, a daily audit, and an SBOM and provenance on every release; `SECURITY.md` says it.
 - [Contributor licence agreement](repo-setup/cla.md): a product repository whose licence may change takes the Apache ICLA by pull request comment, enforced by a workflow; permissive libraries need none.
-- [Deploying with Docker Compose](repo-setup/deployment.md): the server runs the published image from `compose.yaml` and one `.env` file; nothing is built there.
+- [Deploying with Docker Compose](repo-setup/deployment.md): the server runs the published image from `compose.yaml` and one `.env` file; nothing is built there, and data that must survive is a bind mount.
 - [Mail on a product's domain](repo-setup/mail.md): one catch-all mailbox people read, role addresses as aliases; the app sends from its own `noreply@` mailbox; SPF, DKIM, DMARC.
 - [Operator pages](repo-setup/operator-pages.md): imprint, privacy, terms and pricing words as the operator's Markdown files named by settings; public texts in `stacks`, contracts in `legal`, the operator guide on the internal docs site.
 - [Going live with a payment provider](repo-setup/going-live-with-payments.md): the test store first, the live store by settings alone; prices, terms, privacy, imprint and support public and the product texts seen on a test checkout before the provider's review; one real purchase and refund before announcing.
-- [Every secret in the password manager](repo-setup/secrets.md): every `.env` value, password and key of every machine in 1Password; losing one machine loses no access.
+- [Every secret in the password manager](repo-setup/secrets.md): every `.env` value, password and key of every machine in 1Password; losing one machine loses no access; search every vault before using a credential.
 - [Resource usage and capacity dashboards](repo-setup/resource-monitoring.md): host and per-container usage with stall, a credential per writer, dashboards that pick hosts and products, every panel checked per value.
 - [Alerts that reach a person](repo-setup/alerting.md): every rule fired once on its real path, thresholds from a measured baseline, messages that fit the channel.
 - [Every job watched on its own](repo-setup/job-monitoring.md): each job and chain step writes its own result and gets a _failed_ and a _stale_ alert; stale reads a value that exists even when the job never ran.
@@ -72,7 +77,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 
 **Stacks**
 
-- [Next.js app](stacks/nextjs.md), [SQLite](stacks/sqlite.md), [Better Auth](stacks/better-auth.md), [next-app-kit](stacks/next-app-kit.md) (sign-in, tokens, MCP, REST and migrations from one library, never copied), [mcp-login-oauth](stacks/mcp-login-oauth.md), [Python and FastMCP](stacks/python.md).
+- [Next.js app](stacks/nextjs.md), [SQLite](stacks/sqlite.md), [Better Auth](stacks/better-auth.md), [next-app-kit](stacks/next-app-kit.md) (sign-in, tokens, MCP, REST, migrations and their pages from one library, never copied), [mcp-login-oauth](stacks/mcp-login-oauth.md), [Python and FastMCP](stacks/python.md).
 
 ## How a page reads
 

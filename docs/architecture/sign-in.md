@@ -8,7 +8,7 @@ Sign-in is security code, and less of our own is better. Better Auth already doe
 
 ## How
 
-- **In a Next.js app, from [next-app-kit](../stacks/next-app-kit.md):** the Better Auth setup, the allowlist, API tokens and the OAuth server for MCP clients described here come from the kit's `next-app-kit/signin` and `next-app-kit/tokens`, never as a copy.
+- **In a Next.js app, from [next-app-kit](../stacks/next-app-kit.md):** everything described here comes from the kit, never as a copy: the Better Auth setup, the allowlist, API tokens, the OAuth server for MCP clients, and the sign-in, consent and account pages.
 
 ```mermaid
 flowchart LR
