@@ -44,6 +44,7 @@ Gamepanion moved its hosted instance from Creem's test store to its live store o
 
 - **After the approval,** buy once with a real card, watch the webhook arrive and access open, refund it and watch access end. Only then are the paid plans announced.
 - **The operator guide** records the date of the switch, the store's and products' ids, the webhook's id, the item in the password manager and the product texts: ids and names, never a secret's value.
+- **Test webhooks are read locally:** `creem listen --environment test --forward-to http://localhost:<port>` with a small logger behind it. A test-mode endpoint never points at the live instance: it rejects the deliveries, and the provider reports the site as down.
 
 ## Rules out
 
@@ -53,6 +54,7 @@ Gamepanion moved its hosted instance from Creem's test store to its live store o
 - A test-store key or product id left in the live instance's settings; purchases from the test store in the live instance's billing store.
 - Switching a CLI's stored sign-in between stores to run one command.
 - Announcing paid plans before one real purchase and its refund went through.
+- A test-mode webhook pointed at the live instance.
 
 ## Reference
 

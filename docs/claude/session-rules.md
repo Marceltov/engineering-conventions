@@ -22,6 +22,13 @@ The rules, as the hook gives them to each session ([`hooks/session-start.md`](ht
 - **A process check that can't match itself:** "is it still running?" asks `systemctl is-active <unit>` or `pgrep -x <name>` (the process name, not the command line). When only the command line will do, bracket one letter (`pgrep -f '[b]ackup.sh'`): the regex still matches `backup.sh`, but not the literal `[b]ackup.sh` in the checking shell, and no other plain copy of the pattern may be in that same shell. Run the check once by hand against a host known to be idle before a loop waits on it.
 - **Credentials:** before using one, search every vault this machine can reach (`op-find <word>`, names only). If several could fit, ask. If a login that should work fails, suspect the credential first and change no infrastructure because of it.
 - **Nothing that lasts in an agent's memory** (decided 2026-12-01): a decision goes into an ADR of its repository, work into an issue, how a thing runs into its docs, a rule for every repository into these conventions. A memory is on one machine, is seen by one agent and ages unnoticed. Asked to remember something, say where it goes instead.
+- **An exit code that matters is never behind a pipe:** a deploy, a playbook, a test run whose result decides what comes next goes into a file (`cmd > log 2>&1`), then `grep` or `tail` the file. `cmd | tail` reports tail's exit code, and a failed run reads as a good one.
+- **Explain means explain:** "what is this?" gets an answer and no change. Ideas that come up are a question at the end. "How does this work?" gets the plain model first, in three to six lines, before options. For people outside, the explanation lives where they work, and they can help themselves.
+- **Minor review findings are fixed in the same branch,** with a test where it is logic. One left out is named with its reason, and an issue if it is work.
+- **A live check belongs in the repository it concerns,** from the start, with a line on how to run it; look for an existing one first. Not in a scratchpad, where it is written again the next time.
+- **No empty commits to start CI:** `gh run rerun <id>` (`--failed` for the failed jobs only).
+- **Nobody is mentioned with `@`** in issues, pull requests or commits unless the user asked for it.
+- **"From scratch" for a repository includes its history:** commits, tags, releases, images, and the version starts at 0.1.0. Say first what is lost and how, and get the OK: it needs a force-push or a new repository.
 - **Short replies:** what changed and what's left. No preamble, no recap of the diff.
 
 The hook runs on `startup|clear|compact|resume`, so the rules come back after `/clear` and after compaction. The hook file is sent with every session: keep it short, and change it together with this page.
@@ -32,6 +39,8 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - A subagent for what a handful of tool calls would do.
 - `pgrep -f`, `pkill -f` or `grep` on a plain pattern inside `ssh '…'`, `bash -c` or `docker exec`, and a wait loop whose check was never seen to report idle.
 - A decision, rule or fact that should last and is written only in an agent's memory.
+- A failed command reported as done because its output went through a pipe.
+- A change made because somebody asked what a thing is.
 - Replies that recap the diff or open with preamble.
 - Rules for every session kept in a skill, which only loads when its description matches, or in a user-level `~/.claude/CLAUDE.md`, which isn't versioned or shared.
 

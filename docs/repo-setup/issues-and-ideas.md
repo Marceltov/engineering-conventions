@@ -24,12 +24,14 @@ On 2026-11-13 noticebox's issues mixed work in progress with ideas weighed and s
 - **An issue that turns out to be an idea** moves: write the discussion (GitHub's "Convert to discussion" works too), comment on the issue with its link, close the issue as _not planned_.
 - **When an idea becomes work**, open an issue from the discussion ("Create issue from discussion") and link both ways. The discussion stays as the record of how it was weighed.
 - **`wontfix`** is for a request we decided against for good, closed as _not planned_ with the reason; the triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`) are for issues only.
+- **An issue for planned work holds everything needed to do it:** the decisions, the behaviour, the acceptance criteria and the scope. It never relies on a local plan or spec, which is not committed ([ADRs](adrs.md)). A tracking issue lists its steps as sub-issues.
 
 ## Rules out
 
 - Open issues for ideas nobody plans to build, labelled `idea` or otherwise.
 - Closing an idea as `wontfix` to get it out of the list.
 - An _Ideas_ discussion without the reason it waits.
+- An issue that can't be worked on without a file on somebody's machine.
 
 ## Reference
 

@@ -33,6 +33,7 @@ A second mailbox per app (`noreply@` with its own password, as decided first) me
 
 - **DNS:** SPF and DKIM for the package's mail servers, as the package's DNS settings offer them, and DMARC as TXT on `_dmarc`: `v=DMARC1; p=quarantine; rua=mailto:postmaster@<domain>`.
 - **Check** with one real sign-in mail to an outside address: it arrives, not as spam, and its headers show SPF, DKIM and DMARC as `pass`.
+- **Where the server's host blocks outgoing 465 and 25** (Hetzner does by default), the app uses 587 with STARTTLS required: `smtp://…:587` and the app's setting that demands TLS (`requireTLS=true` in Nodemailer).
 
 ## Rules out
 

@@ -33,6 +33,7 @@ Every surface is a thin adapter over one domain layer.
 - **Every result that names an item carries its URL in the web app**, so Claude can hand the user a link.
 - **Fields are listed once** and every surface is built from that list: [One field list for every surface](one-field-list.md).
 - **The REST API has a route table** from which `openapi.json` is generated and committed; CI fails when it differs.
+- **After a deploy that changes tool schemas, test in a new conversation.** An open one may keep the old tool list and report "Structured content does not match the tool's output schema" although the server is fine. If a new one reports it too, it is the server.
 
 ## Rules out
 

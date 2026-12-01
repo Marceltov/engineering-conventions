@@ -70,6 +70,7 @@ A named volume sits inside Docker's own directory, so a backup of the server's d
 - **A deploy is checked signed in.** `/health` and the sign-in page say nothing about the pages behind it. The rehearsal opens them with a session row from the copy, signed with a throwaway secret so that the cookie is worth nothing on the real instance. What wasn't opened signed in is named when the deploy is reported.
 - **In front:** a reverse proxy terminates TLS; the app's public address (`PUBLIC_URL`) is the proxy's.
 - **Files that change together:** the app's config module, `.env.example` and the configuration docs. `compose.yaml` doesn't list variables, so a new setting doesn't touch it.
+- **Which tag a server follows is decided by what going back costs.** Where the whole machine is restored from a backup in one step, our own images may follow `:latest`. Where going back is more involved, a product above all, the version is pinned and raised on purpose. An exception is stated beside the pin.
 
 ## Rules out
 

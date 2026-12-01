@@ -4,4 +4,8 @@ site/
 .open-design/
 Open Design/
 .playwright-mcp/
+
+# Specs and plans are not committed (repo-setup/adrs.md).
+.superpowers/
+docs/superpowers/
 __pycache__/

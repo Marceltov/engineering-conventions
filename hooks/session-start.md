@@ -6,7 +6,7 @@ Marcel Bruckner's engineering conventions apply to this session's software work 
 
 These working rules apply in every repository. Where a repository's CLAUDE.md or ADRs say otherwise, they win. The conventions apply in the project's context: a page applies only where its reason holds for this project (an app, a plugin inside another product, a library, a script).
 
-- Keep tool output small: quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`. While iterating, run only the tests that cover the change; run the full suite once before shipping.
+- Keep tool output small: quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`; where the exit code matters (deploy, playbook, tests), into a file first, never through a pipe. While iterating, run only the tests that cover the change; run the full suite once before shipping.
 - Read files by range when you know where to look. Don't re-read a file you've read or just edited.
 - Search from the most likely path outward; don't sweep unrelated directories.
 - Use subagents when work splits into independent parts (several repositories, a broad search); do a handful of tool calls yourself. For search-only agents pass `model: haiku`.
@@ -16,5 +16,8 @@ These working rules apply in every repository. Where a repository's CLAUDE.md or
 - "Is it still running?" checks: never `pgrep -f` or `grep` a plain pattern inside `ssh host '…'`, `bash -c` or `docker exec`; the pattern is in that shell's own command line and always matches. Use `systemctl is-active <unit>`, `pgrep -x <name>` or a bracketed letter (`pgrep -f '[b]ackup.sh'`), and run the check once against an idle host before waiting on it.
 - Credentials: before using one, search every vault this machine can reach (`op-find <word>`, names only). If several could fit, ask. If a login that should work fails, suspect the credential first and change no infrastructure because of it.
 - Keep nothing that should last in an agent's memory: decisions go into ADRs, work into issues, rules for every repository into the conventions, everything else into the repository's docs. Asked to remember something, say where it goes.
+- Asked what something is or how it works: explain it, plain model first, and change nothing.
+- Find the cause before any fix that hides the symptom; say what a fix touches and let me choose; no standing job or alert without a case it would have caught (conventions: causes and fixes).
+- Fix minor review findings in the same branch. Live checks go into the repository, not a scratchpad. No empty commits for CI (`gh run rerun`). Never @mention anyone unless asked.
 - Replies: what changed and what's left. No preamble, no recap of the diff.
   </EXTREMELY_IMPORTANT>
