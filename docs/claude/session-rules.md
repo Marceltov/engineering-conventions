@@ -21,6 +21,7 @@ The rules, as the hook gives them to each session ([`hooks/session-start.md`](ht
 - **`/clear` between tasks:** when a task is done (shipped, merged or answered) and the next request is unrelated, say so.
 - **A process check that can't match itself:** "is it still running?" asks `systemctl is-active <unit>` or `pgrep -x <name>` (the process name, not the command line). When only the command line will do, bracket one letter (`pgrep -f '[b]ackup.sh'`): the regex still matches `backup.sh`, but not the literal `[b]ackup.sh` in the checking shell, and no other plain copy of the pattern may be in that same shell. Run the check once by hand against a host known to be idle before a loop waits on it.
 - **Credentials:** before using one, search every vault this machine can reach (`op-find <word>`, names only). If several could fit, ask. If a login that should work fails, suspect the credential first and change no infrastructure because of it.
+- **Nothing that lasts in an agent's memory** (decided 2026-12-01): a decision goes into an ADR of its repository, work into an issue, how a thing runs into its docs, a rule for every repository into these conventions. A memory is on one machine, is seen by one agent and ages unnoticed. Asked to remember something, say where it goes instead.
 - **Short replies:** what changed and what's left. No preamble, no recap of the diff.
 
 The hook runs on `startup|clear|compact|resume`, so the rules come back after `/clear` and after compaction. The hook file is sent with every session: keep it short, and change it together with this page.
@@ -30,9 +31,10 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - Dumping full logs, test runs or whole files into the context when a range, a quiet flag or a `grep` would do.
 - A subagent for what a handful of tool calls would do.
 - `pgrep -f`, `pkill -f` or `grep` on a plain pattern inside `ssh '…'`, `bash -c` or `docker exec`, and a wait loop whose check was never seen to report idle.
+- A decision, rule or fact that should last and is written only in an agent's memory.
 - Replies that recap the diff or open with preamble.
 - Rules for every session kept in a skill, which only loads when its description matches, or in a user-level `~/.claude/CLAUDE.md`, which isn't versioned or shared.
 
 ## Reference
 
-Marceltov/claude-marketplace's `rules` plugin (ADR 0008), which this page and the hook replace. The process check is applied in MarcelBruckner-Homelab/homelab's `CLAUDE.md` (2026-11-17).
+Marceltov/claude-marketplace's `rules` plugin (ADR 0008), which this page and the hook replace. The process check is applied in MarcelBruckner-Homelab/homelab's `CLAUDE.md` (2026-11-17). The coordinator repository that starts sessions across all projects has memory switched off (`autoMemoryEnabled: false`, 2026-12-01).
