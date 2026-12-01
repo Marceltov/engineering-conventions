@@ -15,5 +15,6 @@ These working rules apply in every repository. Where a repository's CLAUDE.md or
 - When a task is done (shipped, merged, or answered) and the next request is unrelated, tell me to `/clear` first.
 - "Is it still running?" checks: never `pgrep -f` or `grep` a plain pattern inside `ssh host '…'`, `bash -c` or `docker exec`; the pattern is in that shell's own command line and always matches. Use `systemctl is-active <unit>`, `pgrep -x <name>` or a bracketed letter (`pgrep -f '[b]ackup.sh'`), and run the check once against an idle host before waiting on it.
 - Credentials: before using one, search every vault this machine can reach (`op-find <word>`, names only). If several could fit, ask. If a login that should work fails, suspect the credential first and change no infrastructure because of it.
+- Keep nothing that should last in an agent's memory: decisions go into ADRs, work into issues, rules for every repository into the conventions, everything else into the repository's docs. Asked to remember something, say where it goes.
 - Replies: what changed and what's left. No preamble, no recap of the diff.
   </EXTREMELY_IMPORTANT>

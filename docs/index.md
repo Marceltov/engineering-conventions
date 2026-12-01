@@ -52,6 +52,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Where a repository lives](repo-setup/where-a-repo-lives.md): a named product has its own org and image namespace; new projects start under the personal account.
 - [Architecture decisions](repo-setup/adrs.md): MADR files in `docs/adr/`.
 - [Issues and ideas](repo-setup/issues-and-ideas.md): open issues are work we mean to do; ideas for later are discussions in _Ideas_.
+- [Working files of design and browser tools](repo-setup/tool-working-files.md): git-ignored everywhere; what lasts of a design is written into the docs.
 - [Closing keywords stay in their repository](repo-setup/closing-keywords.md): `Closes #n` only for the same repository; work elsewhere is listed under "Sent upstream:", never after `fixes`.
 - [Documentation site](repo-setup/docs-site.md): Material for MkDocs on GitHub Pages, each site with its own design; short READMEs.
 - [Docs live with the code](repo-setup/docs-live-with-the-code.md): setup, deployment and pitfalls in the repository, changed in the same pull request; a wiki keeps concepts and pointers.
@@ -73,7 +74,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 
 **Working with Claude**
 
-- [Working rules for Claude sessions](claude/session-rules.md): small tool output, narrow reads and searches, subagents only where work splits, short replies, process checks that can't match themselves; in every session from its start.
+- [Working rules for Claude sessions](claude/session-rules.md): small tool output, narrow reads and searches, subagents only where work splits, nothing that lasts in an agent's memory, short replies, process checks that can't match themselves; in every session from its start.
 - [Long-running data jobs](claude/long-running-data-jobs.md): large moves, copies and reindexes run in the service that owns the data, from a detached wrapper on the nearest layer that survives a redeploy, resumable, with a log and a status command.
 - [Publishing a plugin to the marketplace](claude/marketplace.md): pinned by commit, shipped by bumping `version`, and the plugin starts the marketplace's pin itself.
 

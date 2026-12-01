@@ -1,2 +1,7 @@
 site/
+
+# Design and browser tools' working files; a design that lasts is written in docs/.
+.open-design/
+Open Design/
+.playwright-mcp/
 __pycache__/
