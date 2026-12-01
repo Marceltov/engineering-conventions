@@ -32,6 +32,7 @@ On 2026-11-23 a session looked in the first vaults it could read, took a stale l
 - **A login that should work and fails:** suspect the credential first. Stop retrying, search again, and change no proxy rule, setting or account because of it.
 - **Names:** `<product> <user or purpose>`, such as `Grafana admin` or `Mail API key deploy`. A bare product name is only for a product with one credential.
 - **The check:** from a machine with no local secrets, a clone plus 1Password can run the deployment's dry run.
+- **A secret file is never `source`d to read it,** and its content never reaches the output. Many hold the bare value, and the shell prints it in its error. Read it inside the program that uses it, or compare hashes. `wc -c` says whether there is something in it.
 
 ## Rules out
 
@@ -42,6 +43,7 @@ On 2026-11-23 a session looked in the first vaults it could read, took a stale l
 - A copy in 1Password edited by hand when the encrypted file is the source.
 - Using the first credential whose name fits, without searching every reachable vault.
 - Changing infrastructure because a login failed, before a wrong credential is ruled out.
+- `source`, `.` or `cat` on a secret file.
 
 ## Reference
 
