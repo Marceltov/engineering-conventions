@@ -17,7 +17,7 @@ A service's README named the server it ran on, the proxy, the sign-in provider a
 ## How
 
 - **Describe what the service offers and needs, in general terms.** "`/control`: one page with one button; it needs the control token, so it belongs behind a sign-in, with the proxy adding the token" instead of "`admin.example.com`, behind our SSO on server-1".
-- **Settings name what they are, not where they point.** `.env.example` holds placeholders (`https://invoices.example.com`); the real values are in the deploy repository and the password manager ([Every secret in the password manager](secrets.md)).
+- **Settings name what they are, not where they point.** `.env.example` holds placeholders (`https://invoices.example.com`); the real values are in the deploy repository, the secret ones in its encrypted vault ([Service secrets in the vault, access in the password manager](secrets.md)).
 - **A diagram shows the service's parts and its neighbours by role** ("reverse proxy", "sign-in"), not by host.
 - **What the service is for may stay.** The product or website it serves is its purpose, not its deployment: a bridge for one shop's website may name that website and allow it as an origin. When it could serve several, it becomes a setting.
 - **The deploy repository** (Ansible, the stacks repository) holds the server, the address, the proxy configuration, the sign-in setup and the dashboards that link to it, and documents them there.
