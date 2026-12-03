@@ -1,6 +1,6 @@
 # A new version starts the marketplace's pin at once (Marceltov/claude-marketplace ADR 0011); its hourly run is the fallback.
 # MARKETPLACE_PIN_TOKEN is a fine-grained token on claude-marketplace with Actions: read and write only
-# (1Password: Business Admin/claude-marketplace pin token).
+# (1Password: Business/claude-marketplace pin token).
 name: Pin in the marketplace
 
 on:
