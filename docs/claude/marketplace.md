@@ -46,7 +46,7 @@ A version bump in the plugin reaches every install about a minute after its merg
             GH_TOKEN: ${{ secrets.MARKETPLACE_PIN_TOKEN }}
   ```
 
-- **The secret `MARKETPLACE_PIN_TOKEN`** in the plugin's repository: one fine-grained personal access token for all our plugins, on claude-marketplace only, with **Actions: read and write** and nothing else. It may start the pin and may not write code. It is kept in the password manager (see [every secret in the password manager](../repo-setup/secrets.md)); set it from there, never typed or pasted: `op read "<item>/token" | gh secret set MARKETPLACE_PIN_TOKEN -R <owner>/<repo>`, after checking the value is not empty.
+- **The secret `MARKETPLACE_PIN_TOKEN`** in the plugin's repository: one fine-grained personal access token for all our plugins, on claude-marketplace only, with **Actions: read and write** and nothing else. It may start the pin and may not write code. It is kept in the password manager (see [secrets](../repo-setup/secrets.md); it is a person's token for GitHub, not a service's); set it from there, never typed or pasted: `op read "<item>/token" | gh secret set MARKETPLACE_PIN_TOKEN -R <owner>/<repo>`, after checking the value is not empty.
 - **A new plugin of ours** gets all three in the pull request that adds its entry. A plugin of someone else gets only the entry; the hourly run pins it.
 - **Names** (decided 2026-10-15): identifiers use the product's official slug (`paperless-ngx`, `trilium`), prose its official name and what the thing is ("the Paperless-ngx MCP server", "a note in Trilium Notes"). Skills carry the slug as a prefix. No zips per skill: people add the marketplace. A skill's wording doesn't assume Claude Code.
 

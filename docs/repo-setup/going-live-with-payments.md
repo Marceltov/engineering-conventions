@@ -26,8 +26,8 @@ Gamepanion moved its hosted instance from Creem's test store to its live store o
 ## How
 
 - **Test store first.** Tests and development run on the fake provider ([selling a hosted instance](../architecture/payments.md)); the hosted instance runs on the provider's test store until a purchase, a renewal, a cancel in the portal and a refund have each arrived as a webhook and changed access as expected.
-- **The live store is set up again, not copied:** the same products (name, price, period, tax mode, description) and one webhook to the instance's webhook route. Its API key, the webhook's secret and the product ids go into the password manager ([secrets](secrets.md)) and from there into the server's `.env`.
-- **One key per command.** A command against a store gets that store's key in its own environment, read from the password manager (`CREEM_API_KEY=… creem products update <id> --environment live`), instead of switching the CLI's stored sign-in. No later command lands in the wrong store.
+- **The live store is set up again, not copied:** the same products (name, price, period, tax mode, description) and one webhook to the instance's webhook route. Its API key, the webhook's secret and the product ids go into the deployment repository's encrypted vault ([secrets](secrets.md)) and from there into the server's `.env`.
+- **One key per command.** A command against a store gets that store's key in its own environment, read from the vault (`CREEM_API_KEY=… creem products update <id> --environment live`), instead of switching the CLI's stored sign-in. No later command lands in the wrong store.
 - **The switch is settings and a deploy,** no release: the provider's settings in `.env` get the live values, all of them at once. The change is on the deployment repository's main branch before anyone deploys again; a deploy from the old state puts the instance back on the test store.
 - **Purchases from the test store don't come along.** Their rows point at subscriptions the live store doesn't know. Delete those rows before the switch, not the file they are in, which may hold other things.
 - **Product texts are written as Markdown:** a bold line that says what it is, a list of what the buyer gets, then how it renews, how to cancel and what the refund terms are. Change a text on the test store first, open a test checkout and look at it, then give the live product the same text. The texts are kept in the operator guide ([operator pages](operator-pages.md)).
@@ -43,7 +43,7 @@ Gamepanion moved its hosted instance from Creem's test store to its live store o
     Then start a checkout from the live store: it must open and refuse the payment with the provider's "not enabled" message. That shows the key, the products and the checkout work, and only the review is missing.
 
 - **After the approval,** buy once with a real card, watch the webhook arrive and access open, refund it and watch access end. Only then are the paid plans announced.
-- **The operator guide** records the date of the switch, the store's and products' ids, the webhook's id, the item in the password manager and the product texts: ids and names, never a secret's value.
+- **The operator guide** records the date of the switch, the store's and products' ids, the webhook's id, the variable in the vault and the product texts: ids and names, never a secret's value.
 - **Test webhooks are read locally:** `creem listen --environment test --forward-to http://localhost:<port>` with a small logger behind it. A test-mode endpoint never points at the live instance: it rejects the deliveries, and the provider reports the site as down.
 
 ## Rules out
