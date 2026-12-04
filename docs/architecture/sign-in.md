@@ -44,8 +44,8 @@ The sign-in lives in the Next.js app; anything behind it only checks tokens.
 ```mermaid
 flowchart LR
   claude["MCP client"] -- "OAuth, the server's own token" --> server["MCP server<br/>(Sesamcp)"]
-  server -- "sign-in" --> idp["Identity provider"]
-  server -- "each person's own credential" --> app["The app"]
+  server -- "1. single sign-on" --> idp["Identity provider"]
+  server -- "1. per-person token from the sign-in, or 2. the person's own key from the form" --> app["The app"]
 ```
 
 The person signs in at the server; every call reaches the app with that person's credential, never a shared one. This holds for any service that calls another app on someone's behalf, not only MCP servers: each person has their own login in the app, and the app sees who did what, with that person's rights and history. The server takes the first of these the app allows:
