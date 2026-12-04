@@ -26,7 +26,7 @@ flowchart LR
 - **Hand-written tools of the same name** only for what a generated tool can't do: an endpoint that returns a file (return FastMCP `Image`/`File`) and a multipart upload.
 - **Guidance once, in the server instructions and a few tool guides**: how to search instead of paging, how to build a link into the web app, to ask before deleting. Refusals become errors that say what to do (a missing scope, sign in again).
 - **One module, the sibling's layout**: `app/server.py`, unit tests against a fake app, a dev stack with a real, seeded instance, `run-tests.sh`, live tests pinned to that stack, and a coverage test that fails when a default tool has no live test.
-- **Sign-in** through [mcp-login-oauth](../stacks/mcp-login-oauth.md), with the app's own token in the header as the alternative.
+- **Sign-in** through Sesamcp's built-in login, and every call carries the signed-in person's own credential ([Sign-in](sign-in.md)); a shared token only where the app has no per-person way, with an ADR that says why.
 
 Without a spec, hand-written tools are the way, and they follow MCP first's result shape (mailflow-mcp ADR 0001).
 
