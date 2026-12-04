@@ -1,10 +1,12 @@
 # Sign-in
 
-**An app with a web UI and its own users signs in with [Better Auth](../stacks/better-auth.md). An MCP server whose login is a form checked by the service behind it signs in with [mcp-login-oauth](../stacks/mcp-login-oauth.md). A backend never signs anyone in: it checks the token it is given.**
+**An app with a web UI and its own users signs in with [Better Auth](../stacks/better-auth.md). An MCP server in front of another app forwards the credential of the person who signed in, so every call in that app is made as that person; one access token shared by everyone is the exception, written down. Generated servers sign in with [Sesamcp](https://sesamcp.marceltov.de/)'s built-in login; a hand-written FastMCP server whose login is a form checked by the service behind it signs in with [mcp-login-oauth](../stacks/mcp-login-oauth.md). A backend never signs anyone in: it checks the token it is given.**
 
 ## Why
 
 Sign-in is security code, and less of our own is better. Better Auth already does accounts, sessions, magic links, email codes, passkeys, any OpenID Connect provider and an OAuth server for MCP clients. mcp-login-oauth exists for the case Better Auth can't cover: an MCP server in front of another service (Trilium, Paperless, InvoiceNinja), where the login is that service's own and the grant carries its credentials. Decided 2026-10-30 (questlog ADR 0004). On 2026-11-10 (noticebox ADR 0002) API tokens moved from "when the first script needs one" to "from the start", magic links became the default sign-in, and an allowlist became the rule for who may sign in, because a provider like GitHub or Google lets anyone on the internet finish a sign-in.
+
+An MCP server, or any service that calls another app on someone's behalf, is only honest about who did what when the app sees that person. With one shared token the app shows one user for everyone: its history, its rights and its audit trail say nothing, and whoever reaches the server acts with the token's rights. Decided 2026-12-04, for every repository, after Sesamcp made a per-person credential possible even for an app that takes no token of the identity provider (Mealie, Sesamcp ADR 0009, v0.5.0).
 
 ## How
 
@@ -37,6 +39,22 @@ The sign-in lives in the Next.js app; anything behind it only checks tokens.
 - **A person is their verified email by default**: a second sign-in joins an account only when the provider says `email_verified: true` and is trusted for it.
 - **Sign-in data lives in its own SQLite file** next to the app's database, so backups and exports of the user's data hold no sessions or tokens.
 
+### MCP servers in front of another app
+
+```mermaid
+flowchart LR
+  claude["MCP client"] -- "OAuth, the server's own token" --> server["MCP server<br/>(Sesamcp)"]
+  server -- "sign-in" --> idp["Identity provider"]
+  server -- "each person's own credential" --> app["The app"]
+```
+
+The person signs in at the server; every call reaches the app with that person's credential, never a shared one.
+
+- **Each person has their own login in the app,** and every call carries that person's credential: their own key or password, one minted from their sign-in, a per-person token the app makes, or the app's own OAuth. The app sees who did what, with that person's rights and history. This holds for any service that calls another app on someone's behalf, not only MCP servers.
+- **Where the app can mint a per-person token from a trusted sign-in,** the server mints it for each person and makes it again before it expires and when the app answers 401, so nobody has to reconnect. Mealie, for example, makes a session token for a user name and a shared secret (its reverse-proxy login); Sesamcp asks for one after the sign-in with `login.oidc.credential` and renews it with `renew: true`. The shared secret stays with the server and the app, and the app's port is not reachable from where the server is published ([the example](https://github.com/Marceltov/sesamcp/blob/main/docs/examples/mealie-oidc.yaml)).
+- **A single shared access token is avoided nearly at all costs:** only when the app offers really no per-person way. Then the repository's ADR says so and why, and the config and its docs say it is shared.
+- **Generated servers sign in with Sesamcp's built-in login** (`login.oidc`, `login.app` or `login.email`): what it guarantees is [What Sesamcp stands for](https://sesamcp.marceltov.de/values/), V1. A hand-written FastMCP server whose login is a form checked by the app uses [mcp-login-oauth](../stacks/mcp-login-oauth.md); the grant it carries is that person's credential.
+
 Settings for Better Auth are on [Better Auth](../stacks/better-auth.md); the library for form-login servers on [mcp-login-oauth](../stacks/mcp-login-oauth.md).
 
 ## Rules out
@@ -51,7 +69,11 @@ Settings for Better Auth are on [Better Auth](../stacks/better-auth.md); the lib
 - An API token that works on MCP or as a browser session; an API token stored in plain text.
 - A test-only or dev-only way in that the production image accepts.
 - A long-lived access token for a backend.
+- An MCP server, or any service calling another app on someone's behalf, that makes its calls with one token shared by everyone while the app has a per-person way; a shared token without an ADR that says why.
+- A sign-in in which the app only learns who signed in and a service key makes the calls.
+- Falling back to a shared token when a person's credential is refused or can't be renewed.
+- A per-person credential that ends without being made again where the app allows it, so people have to reconnect.
 
 ## Reference
 
-questlog ADR 0004 (sign-in with Better Auth, in its own SQLite file); noticebox ADR 0002 (several providers, an email allowlist, API tokens from the start, also created over MCP); mcp-login-oauth, the OAuth server for form-login FastMCP servers.
+questlog ADR 0004 (sign-in with Better Auth, in its own SQLite file); noticebox ADR 0002 (several providers, an email allowlist, API tokens from the start, also created over MCP); mcp-login-oauth, the OAuth server for form-login FastMCP servers. Per-person credentials: Sesamcp's [values](https://sesamcp.marceltov.de/values/) (V1), [ADR 0009](https://github.com/Marceltov/sesamcp/blob/main/docs/adr/0009-a-credential-without-the-access-token-is-made-again.md) (a minted credential is made again before it ends and on a 401, since v0.5.0) and [`docs/examples/mealie-oidc.yaml`](https://github.com/Marceltov/sesamcp/blob/main/docs/examples/mealie-oidc.yaml).
