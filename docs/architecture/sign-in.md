@@ -1,6 +1,6 @@
 # Sign-in
 
-**An app with a web UI and its own users signs in with [Better Auth](../stacks/better-auth.md). An MCP server in front of another app forwards the credential of the person who signed in, so every call in that app is made as that person; one access token shared by everyone is the exception, written down. Generated servers sign in with [Sesamcp](https://sesamcp.marceltov.de/)'s built-in login; a hand-written FastMCP server whose login is a form checked by the service behind it signs in with [mcp-login-oauth](../stacks/mcp-login-oauth.md). A backend never signs anyone in: it checks the token it is given.**
+**An app with a web UI and its own users signs in with [Better Auth](../stacks/better-auth.md). An MCP server in front of another app makes every call in that app as the person who signed in, in this order of preference: single sign-on that yields a per-person credential for the app, renewed so nobody reconnects; where the app has no such way, the person's own key or password entered at the server's form; one access token shared by everyone only as an exception written down in an ADR. Generated servers sign in with [Sesamcp](https://sesamcp.marceltov.de/)'s built-in login; a hand-written FastMCP server whose login is a form checked by the service behind it signs in with [mcp-login-oauth](../stacks/mcp-login-oauth.md). A backend never signs anyone in: it checks the token it is given.**
 
 ## Why
 
@@ -48,12 +48,13 @@ flowchart LR
   server -- "each person's own credential" --> app["The app"]
 ```
 
-The person signs in at the server; every call reaches the app with that person's credential, never a shared one.
+The person signs in at the server; every call reaches the app with that person's credential, never a shared one. This holds for any service that calls another app on someone's behalf, not only MCP servers: each person has their own login in the app, and the app sees who did what, with that person's rights and history. The server takes the first of these the app allows:
 
-- **Each person has their own login in the app,** and every call carries that person's credential: their own key or password, one minted from their sign-in, a per-person token the app makes, or the app's own OAuth. The app sees who did what, with that person's rights and history. This holds for any service that calls another app on someone's behalf, not only MCP servers.
-- **Where the app can mint a per-person token from a trusted sign-in,** the server mints it for each person and makes it again before it expires and when the app answers 401, so nobody has to reconnect. Mealie, for example, makes a session token for a user name and a shared secret (its reverse-proxy login); Sesamcp asks for one after the sign-in with `login.oidc.credential` and renews it with `renew: true`. The shared secret stays with the server and the app, and the app's port is not reachable from where the server is published ([the example](https://github.com/Marceltov/sesamcp/blob/main/docs/examples/mealie-oidc.yaml)).
-- **A single shared access token is avoided nearly at all costs:** only when the app offers really no per-person way. Then the repository's ADR says so and why, and the config and its docs say it is shared.
-- **Generated servers sign in with Sesamcp's built-in login** (`login.oidc`, `login.app` or `login.email`): what it guarantees is [What Sesamcp stands for](https://sesamcp.marceltov.de/values/), V1. A hand-written FastMCP server whose login is a form checked by the app uses [mcp-login-oauth](../stacks/mcp-login-oauth.md); the grant it carries is that person's credential.
+1. **Single sign-on that yields a per-person credential for the app.** Either the server mints one for the person from the sign-in, or the app is the sign-in itself (its own OAuth, "connected apps"). The credential is made again before it expires and when the app answers 401, so nobody has to reconnect. Mealie, for example, makes a session token for a user name and a shared secret (its reverse-proxy login); Sesamcp asks for one after the sign-in with `login.oidc.credential` and renews it with `renew: true`. The shared secret stays with the server and the app, and the app's port is not reachable from where the server is published ([the example](https://github.com/Marceltov/sesamcp/blob/main/docs/examples/mealie-oidc.yaml)). An app that is its own OAuth server signs in with `login.app`.
+2. **Only where the app offers no such way: the person's own credential at the server's sign-in form,** an API key or a password, checked against the app (`login.verify`, `login.exchange`). No single sign-on in front: the app's own key decides what the person may do anyway, so a sign-on step adds a second login and nothing else.
+3. **A single shared access token only as the written exception:** when the app offers really no per-person way. Then the repository's ADR says so and why, and the config and its docs say it is shared.
+
+Generated servers sign in with Sesamcp's built-in login: what it guarantees is [What Sesamcp stands for](https://sesamcp.marceltov.de/values/), V1. A hand-written FastMCP server whose login is a form checked by the app uses [mcp-login-oauth](../stacks/mcp-login-oauth.md); the grant it carries is that person's credential.
 
 Settings for Better Auth are on [Better Auth](../stacks/better-auth.md); the library for form-login servers on [mcp-login-oauth](../stacks/mcp-login-oauth.md).
 
@@ -71,6 +72,8 @@ Settings for Better Auth are on [Better Auth](../stacks/better-auth.md); the lib
 - A long-lived access token for a backend.
 - An MCP server, or any service calling another app on someone's behalf, that makes its calls with one token shared by everyone while the app has a per-person way; a shared token without an ADR that says why.
 - A sign-in in which the app only learns who signed in and a service key makes the calls.
+- A single sign-on in front that only collects the app's own key afterwards, where the key alone at the server's form would do.
+- The person's own key or password at a form where the app allows a per-person credential from single sign-on.
 - Falling back to a shared token when a person's credential is refused or can't be renewed.
 - A per-person credential that ends without being made again where the app allows it, so people have to reconnect.
 
