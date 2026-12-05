@@ -56,4 +56,4 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 
 ## Reference
 
-Spanwire/spanwire (`Conventions JavaScript/TypeScript` and its `Tests` profile) and Spanwire/station (`Conventions Go` and `Conventions Go Tests`), set up 2026-12-05, with code scopes for test code and the connectors voting on `Unit Tests` and `E2E Tests`. Comparing their local linter settings with these profiles is the next step.
+Spanwire/spanwire (`Conventions JavaScript/TypeScript` and its `Tests` profile) and Spanwire/station (`Conventions Go` and `Conventions Go Tests`), set up 2026-12-05, with code scopes for test code and the connectors voting on their test jobs (`Unit Tests`, and `E2E Tests` where there is one). Comparing their local linter settings with these profiles is the next step.

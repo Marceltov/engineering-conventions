@@ -6,7 +6,8 @@ Marcel Bruckner's engineering conventions apply to this session's software work 
 
 These working rules apply in every repository. Where a repository's CLAUDE.md or ADRs say otherwise, they win. The conventions apply in the project's context: a page applies only where its reason holds for this project (an app, a plugin inside another product, a library, a script).
 
-- Keep tool output small: quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`; where the exit code matters (deploy, playbook, tests), into a file first, never through a pipe. While iterating, run only the tests that cover the change; run the full suite once before shipping.
+- Keep tool output small: quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`; where the exit code matters (deploy, playbook, tests), into a file first, never through a pipe.
+- Tests: locally only those that cover the change, never the full suite or the whole e2e suite. Tests you add or edit (e2e included) run locally first, only those files, with coverage when closing a gap; a change to CI itself is checked in CI; never push a test untried and use CI rounds to see whether it passes. Push early as a draft PR; CI runs the rest. Wait with one `gh pr checks <n> --watch`, read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
 - Read files by range when you know where to look. Don't re-read a file you've read or just edited.
 - Search from the most likely path outward; don't sweep unrelated directories.
 - Use subagents when work splits into independent parts (several repositories, a broad search); do a handful of tool calls yourself. For search-only agents pass `model: haiku`.
