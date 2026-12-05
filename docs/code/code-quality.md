@@ -1,6 +1,6 @@
 # Code quality: local linters and Teamscale
 
-**Every repository has both: the local linters and formatters (Prettier, ESLint, Ruff, `gofmt` and `go vet`) catch problems in the editor and in CI before a push lands, and Teamscale is the one central analysis: findings in new code, structure limits, clones and test gaps, with a vote on every pull request. The two are set up to agree: a rule both know has the same setting in both, and what one of them owns is off in the other. Teamscale uses one shared analysis profile per language for every repository, so the same guidelines and limits hold everywhere.** Decided 2026-12-05.
+**Every repository has both: the local linters and formatters (Prettier, ESLint, Ruff, `gofmt` and `go vet`) catch problems in the editor and in CI before a push lands, and Teamscale is the one central analysis: findings in new code, structure limits, clones and test gaps, with a vote on every pull request. The two are set up to agree: a rule both know has the same setting in both, and what one of them owns is off in the other. Teamscale uses one shared analysis profile per language for every repository, so the same guidelines and limits hold everywhere, and every repository has a code scope for its test code with the language's test profile, whose structure limits are relaxed, not off.** Decided 2026-12-05.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ A linter only sees the file in front of it and only while someone runs it; it ha
     | Nesting depth | 3 / 5 | 4 / 6 |
     | Cognitive complexity (Go) | from 30 | from 60 |
 
-- **Test code in its own code scope** with the language's `Conventions <Language> Tests` profile, built on `Conventions <Language>` and owning only the doubled limits. The scope's paths are the same as the connector's _Test-code path pattern_, and the product scope excludes them. Test helpers that run only under test (a fake agent, a test runner) count as test code.
+- **Test code always in its own code scope,** in every repository, with the language's `Conventions <Language> Tests` profile, built on `Conventions <Language>` and owning only the doubled limits. The scope's paths are the same as the connector's _Test-code path pattern_, and the product scope excludes them. Test helpers that run only under test (a fake agent, a test runner) count as test code.
 
 ## Rules out
 
@@ -49,6 +49,7 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 - Formatting or layout findings from Teamscale; that is the formatter's job.
 - A profile of its own for one repository, or thresholds that differ between repositories of the same language.
 - Editing Teamscale's default profiles, or a profile change without a dated line in its description.
+- Test code analysed under the product-code profile, without a code scope of its own.
 - Structure rules switched off for test code: they are relaxed, not off.
 - Teamscale instead of local linting, or local linting instead of Teamscale.
 
