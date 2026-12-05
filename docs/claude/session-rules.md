@@ -44,7 +44,7 @@ concurrency:
 
 Runs on `main` are not cancelled: each merge keeps its result.
 
-Every CI job has a descriptive `name:` that says what it checks, so a check list reads without opening the workflow. A job that records test coverage is named exactly like the coverage partition it uploads (`Unit Tests`, `E2E Tests`). The code-quality tool's connector (Teamscale: _Included build jobs_ and _Partitions Required for Voting_) lists those same names, so its test-gap vote on a pull request waits for exactly those jobs. In _Included build jobs_ each job goes on a line of its own: names on one line separated by commas match any of them, so the vote starts after the first job finishes; one per line, it waits for all of them:
+Every CI job has a descriptive `name:` that says what it checks, so a check list reads without opening the workflow. A job that records test coverage is named exactly like the coverage partition it uploads (`Unit Tests`, `E2E Tests`). The code-quality tool's connector (Teamscale: _Included build jobs_ and _Partitions Required for Voting_) lists those same names, so its test-gap vote on a pull request waits for exactly those jobs. In _Included build jobs_ each job goes on a line of its own: names on one line separated by commas match any of them, so the vote starts after the first job finishes; one per line, it waits for all of them. Each line is a regular expression: a job split over several runners (`E2E Tests (1/3)`, `E2E Tests (2/3)` …) is one line `E2E Tests.*`, and its runners upload one merged report to the one partition, since a second upload to a partition replaces the first:
 
 ```yaml
 jobs:
