@@ -1,6 +1,6 @@
 # Working rules for Claude sessions
 
-**Every Claude session, in every repository, keeps its context small: quiet tool output, narrow reads and searches, subagents only where work splits, short replies; tests that cover the change locally and the full suite in CI; and a check whether a process still runs never matches itself. The plugin puts these rules into every session at its start, and again after `/clear`, compaction and resume.** Decided 2026-10-04, in Marceltov/claude-marketplace's ADR 0008; part of these conventions since 2026-10-30. The process check added 2026-11-17; subagents no longer need to be asked for since 2026-12-01; the full suite and end-to-end tests run only in CI, in jobs named after their coverage partition, since 2026-12-05.
+**Every Claude session, in every repository, keeps its context small: quiet tool output, narrow reads and searches, subagents only where work splits, short replies; tests that cover the change locally and the full suite in CI; and a check whether a process still runs never matches itself. The plugin puts these rules into every session at its start, and again after `/clear`, compaction and resume.** Decided 2026-10-04, in Marceltov/claude-marketplace's ADR 0008; part of these conventions since 2026-10-30. The process check added 2026-11-17; subagents no longer need to be asked for since 2026-12-01; the full suite and end-to-end tests run only in CI, in jobs named after their coverage partition, and tests a change adds run locally before the push, since 2026-12-05.
 
 ## Why
 
@@ -8,14 +8,14 @@ Context is what a session thinks with, and it fills up with whatever the session
 
 A session often waits for a job on another machine with a loop like `until ssh host '! pgrep -f "backup.sh"'; do sleep 60; done`. `pgrep -f` matches full command lines, and the shell `ssh` starts on the remote side has the pattern in its own command line, so the check always finds a process and the loop never ends. On 2026-11-17 two such loops waited 11 hours on a backup host that had been idle since morning; it had happened before. The same holds for `bash -c`, `docker exec` and `ps | grep`.
 
-Sessions ran the full test suite and the end-to-end tests locally, often more than once per change, while CI runs them anyway on every push. It made development slow and filled the context with test output that cost tokens. Decided 2026-12-05: locally only what covers the change, the rest in CI.
+Sessions ran the full test suite and the end-to-end tests locally, often more than once per change, while CI runs them anyway on every push. It made development slow and filled the context with test output that cost tokens. Decided 2026-12-05: locally only what covers the change, the rest in CI. The same day a session closing coverage gaps went the other way: it pushed each new end-to-end test untried and waited about 7 minutes per CI round to learn whether it passed and covered anything. So the tests a change adds or edits, end-to-end tests included, run locally first; CI confirms.
 
 ## How
 
 The rules, as the hook gives them to each session ([`hooks/session-start.md`](https://github.com/Marceltov/engineering-conventions/blob/main/hooks/session-start.md)):
 
 - **Small tool output:** quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`.
-- **Tests that cover the change, the rest in CI:** locally, run only the tests that cover the change (the changed test files or packages), never the full suite or the end-to-end tests. Push early as a draft pull request; CI runs the full suite and the end-to-end tests. Wait for it with one `gh pr checks <n> --watch` (or `gh run watch`) instead of running them again locally, and read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
+- **Tests that cover the change, the rest in CI:** locally, run only the tests that cover the change (the changed test files or packages), never the full suite or the whole end-to-end suite. Tests you add or edit, end-to-end tests included, run locally before the push, only those files (`npx playwright test e2e/<file>.spec.ts`), with coverage on when the point is to close a coverage gap, until they pass and cover what they target. Push early as a draft pull request; CI runs the full suite and the end-to-end tests. Wait for it with one `gh pr checks <n> --watch` (or `gh run watch`) instead of running them again locally, and read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
 - **Narrow reads:** read a file by range when you know where to look; don't re-read a file you've read or just edited.
 - **Narrow searches:** from the most likely path outward; don't sweep unrelated directories.
 - **Subagents where work splits** into independent parts: several repositories, or a broad search whose files shouldn't fill the main context. A handful of tool calls needs none. Each gets a full brief, and its report is checked before it is passed on. A search-only agent runs on the smallest model (`model: haiku`).
@@ -61,7 +61,8 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - `pgrep -f`, `pkill -f` or `grep` on a plain pattern inside `ssh '…'`, `bash -c` or `docker exec`, and a wait loop whose check was never seen to report idle.
 - A decision, rule or fact that should last and is written only in an agent's memory.
 - A failed command reported as done because its output went through a pipe.
-- Running the full suite or the end-to-end tests locally before pushing, or again locally to check what CI already runs.
+- Running the full suite or the whole end-to-end suite locally before pushing, or again locally to check what CI already runs.
+- Pushing a new or changed test, end-to-end tests included, without running it locally first, and using CI rounds to find out whether it passes or covers its target.
 - A workflow that runs on pull requests without `cancel-in-progress` for them.
 - Generic job names such as `check`, and a coverage partition named differently from the job that uploads it.
 - A change made because somebody asked what a thing is.
