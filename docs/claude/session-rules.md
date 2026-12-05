@@ -1,6 +1,6 @@
 # Working rules for Claude sessions
 
-**Every Claude session, in every repository, keeps its context small: quiet tool output, narrow reads and searches, subagents only where work splits, short replies; tests that cover the change locally and the full suite in CI; and a check whether a process still runs never matches itself. The plugin puts these rules into every session at its start, and again after `/clear`, compaction and resume.** Decided 2026-10-04, in Marceltov/claude-marketplace's ADR 0008; part of these conventions since 2026-10-30. The process check added 2026-11-17; subagents no longer need to be asked for since 2026-12-01; the full suite and end-to-end tests run only in CI since 2026-12-05.
+**Every Claude session, in every repository, keeps its context small: quiet tool output, narrow reads and searches, subagents only where work splits, short replies; tests that cover the change locally and the full suite in CI; and a check whether a process still runs never matches itself. The plugin puts these rules into every session at its start, and again after `/clear`, compaction and resume.** Decided 2026-10-04, in Marceltov/claude-marketplace's ADR 0008; part of these conventions since 2026-10-30. The process check added 2026-11-17; subagents no longer need to be asked for since 2026-12-01; the full suite and end-to-end tests run only in CI, in jobs named after their coverage partition, since 2026-12-05.
 
 ## Why
 
@@ -44,6 +44,14 @@ concurrency:
 
 Runs on `main` are not cancelled: each merge keeps its result.
 
+Every CI job has a descriptive `name:` that says what it checks, so a check list reads without opening the workflow. A job that records test coverage is named exactly like the coverage partition it uploads (`Unit Tests`, `E2E Tests`). The code-quality tool's connector (Teamscale: _Included build jobs_ and _Partitions Required for Voting_) lists those same names, so its test-gap vote on a pull request waits for exactly those jobs:
+
+```yaml
+jobs:
+  unit:
+    name: Unit Tests # also the coverage partition this job uploads
+```
+
 The hook runs on `startup|clear|compact|resume`, so the rules come back after `/clear` and after compaction. The hook file is sent with every session: keep it short, and change it together with this page.
 
 ## Rules out
@@ -55,6 +63,7 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - A failed command reported as done because its output went through a pipe.
 - Running the full suite or the end-to-end tests locally before pushing, or again locally to check what CI already runs.
 - A workflow that runs on pull requests without `cancel-in-progress` for them.
+- Generic job names such as `check`, and a coverage partition named differently from the job that uploads it.
 - A change made because somebody asked what a thing is.
 - Replies that recap the diff or open with preamble.
 - Rules for every session kept in a skill, which only loads when its description matches, or in a user-level `~/.claude/CLAUDE.md`, which isn't versioned or shared.

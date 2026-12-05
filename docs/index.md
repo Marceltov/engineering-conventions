@@ -74,7 +74,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 
 **Working with Claude**
 
-- [Working rules for Claude sessions](claude/session-rules.md): small tool output, narrow reads and searches, subagents only where work splits, nothing that lasts in an agent's memory, tests that cover the change locally and the full suite in CI, short replies, process checks that can't match themselves; in every session from its start.
+- [Working rules for Claude sessions](claude/session-rules.md): small tool output, narrow reads and searches, subagents only where work splits, nothing that lasts in an agent's memory, tests that cover the change locally and the full suite in CI, CI jobs named after their coverage partition, short replies, process checks that can't match themselves; in every session from its start.
 - [Causes, fixes and how much of them](claude/causes-and-fixes.md): the cause before a fix that hides it, what a fix touches is said first, no standing control without a case.
 - [Long-running data jobs](claude/long-running-data-jobs.md): large moves, copies and reindexes run in the service that owns the data, from a detached wrapper on the nearest layer that survives a redeploy, resumable, with a log and a status command.
 - [Publishing a plugin to the marketplace](claude/marketplace.md): pinned by commit, shipped by bumping `version`, and the plugin starts the marketplace's pin itself.
