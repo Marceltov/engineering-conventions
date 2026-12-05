@@ -42,7 +42,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Icons](code/icons.md): lucide through one icons module, always next to a word, centred on its text's capitals on one baseline, arrows too (no `↗` characters); Material's icons on docs sites; the project's mark drawn for it.
 - [HTTPS clients trust the OS certificate store](code/https-clients.md): `truststore`, not certifi's bundle; `node --use-system-ca`, not Node's own list.
 - [Formatting and linting](code/formatting.md): 160 columns everywhere; Prettier, and Ruff for Python, from shared config files; CI checks.
-- [Code quality: local linters and Teamscale](code/code-quality.md): local linters as the first gate, Teamscale as the central analysis and pull-request vote; the same setting for every rule both know; doubled structure limits for test code.
+- [Code quality: local linters and Teamscale](code/code-quality.md): local linters as the first gate, Teamscale as the central analysis and pull-request vote; one shared profile per language for every repository; the same setting for every rule both know; doubled structure limits for test code.
 - [Shared code lives once](code/shared-code-lives-once.md): code needed in a second package moves into the shared package and both use it; never copied, never an underscore name imported across packages; inside a package, a check written twice becomes one named guard or wrapper.
 - [Tests keep their data in temporary directories](code/tests-temp-dirs.md): the test setup points the data directory at a temporary one for every test; nothing writes the app's real data directory.
 

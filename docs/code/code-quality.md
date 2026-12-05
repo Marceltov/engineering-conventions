@@ -1,6 +1,6 @@
 # Code quality: local linters and Teamscale
 
-**Every repository has both: the local linters and formatters (Prettier, ESLint, Ruff, `gofmt` and `go vet`) catch problems in the editor and in CI before a push lands, and Teamscale is the one central analysis: findings in new code, structure limits, clones and test gaps, with a vote on every pull request. The two are set up to agree: a rule both know has the same setting in both, and what one of them owns is off in the other.** Decided 2026-12-05.
+**Every repository has both: the local linters and formatters (Prettier, ESLint, Ruff, `gofmt` and `go vet`) catch problems in the editor and in CI before a push lands, and Teamscale is the one central analysis: findings in new code, structure limits, clones and test gaps, with a vote on every pull request. The two are set up to agree: a rule both know has the same setting in both, and what one of them owns is off in the other. Teamscale uses one shared analysis profile per language for every repository, so the same guidelines and limits hold everywhere.** Decided 2026-12-05.
 
 ```mermaid
 flowchart LR
@@ -19,11 +19,11 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 
 - **Local, as in [Formatting and linting](formatting.md):** the shared configuration files, the formatter on save, the checks in CI as required checks. They are the first gate and fix things mechanically.
 - **Teamscale project per repository,** connected to the repository on GitHub, with the coverage partitions and voting jobs named as in the [working rules](../claude/session-rules.md) (`Unit Tests`, `E2E Tests`).
-- **Its own analysis profile per product,** built on Teamscale's default for the language and named after the product. It owns only the options it changes. Its description lists every change as a dated bullet with the reason, so the profile explains itself:
+- **One shared analysis profile per language, not per product:** `Conventions <Language>` for product code and `Conventions <Language> Tests` for test code, built on Teamscale's default for the language (`Conventions Go` on `Go (default)`). Every repository in that language uses them; a repository has no profile of its own and no thresholds of its own. A setting that is wrong for one repository is wrong for all of them, so it changes in the shared profile, for everyone. A profile owns only the options it changes, and its description lists every change as a dated bullet with the reason, so the profile explains itself:
 
     ```text
     # 5 Dec 2026 - <name>
-    - Built on Go (default). depguard is off: without an allowed list it flags every import of the project's own packages.
+    - Built on Go (default). depguard is off: without an allowed list it flags every import of the repository's own packages.
     ```
 
 - **One rule, one setting:**
@@ -41,16 +41,17 @@ A linter only sees the file in front of it and only while someone runs it; it ha
     | Nesting depth | 3 / 5 | 4 / 6 |
     | Cognitive complexity (Go) | from 30 | from 60 |
 
-- **Test code in its own code scope** with a profile `<Product> Tests` built on the product's profile, owning only the doubled limits. The scope's paths are the same as the connector's _Test-code path pattern_, and the product scope excludes them. Test helpers that run only under test (a fake agent, a test runner) count as test code.
+- **Test code in its own code scope** with the language's `Conventions <Language> Tests` profile, built on `Conventions <Language>` and owning only the doubled limits. The scope's paths are the same as the connector's _Test-code path pattern_, and the product scope excludes them. Test helpers that run only under test (a fake agent, a test runner) count as test code.
 
 ## Rules out
 
 - A rule set differently locally and in Teamscale, or on in one and missing on purpose in the other without a reason in the profile's description.
 - Formatting or layout findings from Teamscale; that is the formatter's job.
+- A profile of its own for one repository, or thresholds that differ between repositories of the same language.
 - Editing Teamscale's default profiles, or a profile change without a dated line in its description.
 - Structure rules switched off for test code: they are relaxed, not off.
 - Teamscale instead of local linting, or local linting instead of Teamscale.
 
 ## Reference
 
-Spanwire/spanwire (profiles `Spanwire` and `Spanwire Tests`, TypeScript) and Spanwire/station (profiles `Station` and `Station Tests`, Go), set up 2026-12-05, with code scopes for test code and the connectors voting on `Unit Tests` and `E2E Tests`. Comparing their local linter settings with these profiles is the next step.
+Spanwire/spanwire (`Conventions JavaScript/TypeScript` and its `Tests` profile) and Spanwire/station (`Conventions Go` and `Conventions Go Tests`), set up 2026-12-05, with code scopes for test code and the connectors voting on `Unit Tests` and `E2E Tests`. Comparing their local linter settings with these profiles is the next step.
