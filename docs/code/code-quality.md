@@ -41,6 +41,7 @@ A linter only sees the file in front of it and only while someone runs it; it ha
     | Nesting depth | 3 / 5 | 4 / 6 |
     | Cognitive complexity (Go) | from 30 | from 60 |
 
+- **The pull request vote covers findings, test gaps and coverage:** _Enable Voting for Test Coverage_ is on, with a _Line coverage threshold_ of 75 %, in every repository's connector.
 - **Test code always in its own code scope,** in every repository, with the language's `Conventions <Language> Tests` profile, built on `Conventions <Language>` and owning only the doubled limits. The scope's paths are the same as the connector's _Test-code path pattern_, and the product scope excludes them. Test helpers that run only under test (a fake agent, a test runner) count as test code.
 
 ## Rules out
