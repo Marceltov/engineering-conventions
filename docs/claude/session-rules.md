@@ -15,7 +15,7 @@ Sessions ran the full test suite and the end-to-end tests locally, often more th
 The rules, as the hook gives them to each session ([`hooks/session-start.md`](https://github.com/Marceltov/engineering-conventions/blob/main/hooks/session-start.md)):
 
 - **Small tool output:** quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`.
-- **Tests that cover the change, the rest in CI:** locally, run only the tests that cover the change (the changed test files or packages), never the full suite or the whole end-to-end suite. Tests you add or edit, end-to-end tests included, run locally before the push, only those files (`npx playwright test e2e/<file>.spec.ts`), with coverage on when the point is to close a coverage gap, until they pass and cover what they target. Push early as a draft pull request; CI runs the full suite and the end-to-end tests. Wait for it with one `gh pr checks <n> --watch` (or `gh run watch`) instead of running them again locally, and read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
+- **Tests that cover the change, the rest in CI:** locally, run only the tests that cover the change (the changed test files or packages), never the full suite or the whole end-to-end suite. Tests you add or edit, end-to-end tests included, run locally before the push, only those files (`npx playwright test e2e/<file>.spec.ts`), with coverage on when the point is to close a coverage gap, until they pass and cover what they target. A change to CI itself (jobs, a matrix, artifacts, uploads) is checked in CI, not by running the suite locally, which also says nothing about a runner's environment. Push early as a draft pull request; CI runs the full suite and the end-to-end tests. Wait for it with one `gh pr checks <n> --watch` (or `gh run watch`) instead of running them again locally, and read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
 - **Narrow reads:** read a file by range when you know where to look; don't re-read a file you've read or just edited.
 - **Narrow searches:** from the most likely path outward; don't sweep unrelated directories.
 - **Subagents where work splits** into independent parts: several repositories, or a broad search whose files shouldn't fill the main context. A handful of tool calls needs none. Each gets a full brief, and its report is checked before it is passed on. A search-only agent runs on the smallest model (`model: haiku`).
@@ -62,6 +62,7 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - A decision, rule or fact that should last and is written only in an agent's memory.
 - A failed command reported as done because its output went through a pipe.
 - Running the full suite or the whole end-to-end suite locally before pushing, or again locally to check what CI already runs.
+- Running every shard of a split suite locally, one after another: that is the whole suite.
 - Pushing a new or changed test, end-to-end tests included, without running it locally first, and using CI rounds to find out whether it passes or covers its target.
 - A workflow that runs on pull requests without `cancel-in-progress` for them.
 - Generic job names such as `check`, and a coverage partition named differently from the job that uploads it.
