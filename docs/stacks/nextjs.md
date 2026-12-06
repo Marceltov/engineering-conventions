@@ -9,7 +9,7 @@ One process and one image is what self-hosting on one server needs: nothing else
 ## How
 
 - **Infrastructure from [next-app-kit](next-app-kit.md):** sign-in, API tokens, the MCP endpoint, REST, migrations and the sign-in, consent and account pages come from the kit; the app never copies them. Look in the kit before writing infrastructure.
-- **Layout:** `app/` (pages and route handlers), `components/`, `backend/` (domain, framework-free, imported through `backend/index.ts`), `docs/`, `e2e/`, `teamscale/` (the architecture model of these layers, [Code quality: Teamscale](../code/code-quality.md)). No `lint` script: the boundaries and rules are Teamscale's.
+- **Layout:** `app/` (pages and route handlers), `components/`, `backend/` (domain, framework-free, imported through `backend/index.ts`), `docs/`, `e2e/`, `teamscale/` (the architecture model of these layers, built in Teamscale, downloaded and committed; the committed file is the source of truth, see [Code quality: Teamscale](../code/code-quality.md)). No `lint` script: the boundaries and rules are Teamscale's.
 - **Pinned exactly:** `next`, `eslint-config-next` and the MCP SDK carry exact versions, not ranges; they move together through one Dependabot group. Next.js has breaking changes between minors: check `node_modules/next/dist/docs/` before relying on a remembered API.
 - **Scripts:** `dev`, `build`, `start`, `format` and `format:check` (Prettier, [Formatting](../code/formatting.md)), `typecheck` (`next typegen && tsc --noEmit`), `test` (Vitest), `test:e2e` (Playwright), `generate` (OpenAPI from the route table, committed).
 - **End-to-end tests run against `next dev`**, with a test-only sign-in route that exists only under an env flag and is compiled out of production builds.
