@@ -42,7 +42,7 @@ Formatters, compilers, type checks and tests stay, because they are not a second
     - **policies** between components: an _allow_ arrow for each dependency the layering permits; anything without an arrow is forbidden, and a _deny_ arrow forbids it inside an allowed pair;
     - **the scope** the whole project's product code, test code excluded, so every product file belongs to a component.
 
-    For the [Next.js layering](../stacks/nextjs.md): components `Pages` (`app/.*`), `Components` (`components/.*`), `Domain entry` (`backend/index\.ts`), `Domain` (`backend/(?!db/).*`), `Data layer` (`backend/db/.*`); allow `Pages → Components`, `Pages → Domain entry`, `Components → Domain entry`, `Domain entry → Domain`, `Domain → Data layer`. The database client is reachable only from `Data layer`. That `Domain` imports no `next` or `react` is checked only when the profile's _Include 3rd-party dependencies_ is on, with components for those packages; it is off in the shared profiles today (2026-12-06), so until then review checks it.
+    For the [Next.js layering](../stacks/nextjs.md): components `Pages` (`app/.*`), `Components` (`components/.*`), `Domain entry` (`backend/index\.ts`), `Domain` (`backend/(?!db/|index\.ts$).*`), `Data layer` (`backend/db/.*`); allow `Pages → Components`, `Pages → Domain entry`, `Components → Domain entry`, `Domain entry → Domain`, `Domain → Data layer`. The database client is reachable only from `Data layer`. That `Domain` imports no `next` or `react` is checked only when the profile's _Include 3rd-party dependencies_ is on, with components for those packages; it is off in the shared profiles today (2026-12-06), so until then review checks it.
 
 - **Structure limits,** the same for every product:
 
