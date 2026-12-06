@@ -1,6 +1,6 @@
 # Deploying with Docker Compose
 
-**A self-hosted app is deployed from its published image, with Docker Compose and one `.env` file. The server holds only `compose.yaml` and `.env`: nothing is cloned or built there, and every setting, secrets included, is in the `.env` file. Data that must survive is a bind mount; only what can be rebuilt is a named volume.** Decided 2026-10-30, storage 2026-11-23.
+**A self-hosted app is deployed from its published image, with Docker Compose and one `.env` file. The server holds only `compose.yaml` and `.env`: nothing is cloned or built there, and every setting, secrets included, is in the `.env` file. Data that must survive is a bind mount; only what can be rebuilt is a named volume.** Decided 2026-10-30, storage 2026-11-23, image tags 2026-12-06.
 
 ```mermaid
 flowchart LR
@@ -65,12 +65,12 @@ A named volume sits inside Docker's own directory, so a backup of the server's d
 - **Storage follows what a loss would cost.** A database, uploads, the app's own files and keys that would have to be issued again are a bind mount inside the backed-up data directory. A cache, broker, search index or downloaded model is a named volume, and stays out of the backup.
 - **`.env.example` lists every variable** with a comment: what it does, its default, whether it is required. The server's `.env` is a copy of it, filled in, readable only by its owner (`chmod 600`), rendered from the deployment repository's encrypted vault ([Service secrets in the vault, access in the password manager](secrets.md)), never committed (`.gitignore`: `.env*` and `!.env.example`).
 - **A copy of `.env.example` starts as it is.** A variable whose empty value would override the image's default (`DATA_DIR`, `PORT`), and an example block that is only valid when complete (an OIDC provider), stays commented out until it is filled in.
-- **Deploy and update:** put the two files in a folder on the server, then `docker compose pull && docker compose up -d`. An image watcher (Watchtower) on the server may do the same on its schedule. A server that shouldn't follow `main` pins a version tag (`:X.Y`) instead.
+- **Deploy and update:** put the two files in a folder on the server, then `docker compose pull && docker compose up -d`. An image watcher (Watchtower) on the server may do the same on its schedule. A server that shouldn't follow `main` follows `:latest`, the newest [release](releases.md), instead.
 - **A risky update is rehearsed on a copy of the data.** One that migrates a database or moves the sign-in: back the databases up with SQLite's `.backup`, start the new image beside the running one on a copy of them with `--network none`, compare the row counts, open the pages, and only then deploy. Keep the old image under a tag of its own: after a migration, going back needs both the backup and the old image.
 - **A deploy is checked signed in.** `/health` and the sign-in page say nothing about the pages behind it. The rehearsal opens them with a session row from the copy, signed with a throwaway secret so that the cookie is worth nothing on the real instance. What wasn't opened signed in is named when the deploy is reported.
 - **In front:** a reverse proxy terminates TLS; the app's public address (`PUBLIC_URL`) is the proxy's.
 - **Files that change together:** the app's config module, `.env.example` and the configuration docs. `compose.yaml` doesn't list variables, so a new setting doesn't touch it.
-- **Which tag a server follows is decided by what going back costs.** Where the whole machine is restored from a backup in one step, our own images may follow `:latest`. Where going back is more involved, a product above all, the version is pinned and raised on purpose. An exception is stated beside the pin.
+- **Every image follows `:latest`**: our own, products included, and third-party ones. A server picks up a new image with `docker compose pull`, on deploy or through the image watcher. A pin (a version tag or a digest) is an exception, stated in a comment beside it with the reason, such as a known breaking release. Going back is the backup and the previous image, kept under a tag of its own (see the rehearsal above). Decided 2026-12-06.
 
 ## Rules out
 
@@ -83,6 +83,7 @@ A named volume sits inside Docker's own directory, so a backup of the server's d
 - A migration whose first run on real data is the deploy.
 - Data that can't be rebuilt in a named volume or in a container's writable layer.
 - A publish workflow separate from the tests, or `packages: write` on more than the image job.
+- A pinned image tag or digest without a comment beside it saying why.
 
 ## Reference
 
