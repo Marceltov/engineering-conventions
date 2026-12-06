@@ -41,8 +41,8 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Accessibility](code/accessibility.md): WCAG 2.2 AA, never colour alone, colour-blind safe palettes, keyboard and screen readers, reduced motion.
 - [Icons](code/icons.md): lucide through one icons module, always next to a word, centred on its text's capitals on one baseline, arrows too (no `↗` characters); Material's icons on docs sites; the project's mark drawn for it.
 - [HTTPS clients trust the OS certificate store](code/https-clients.md): `truststore`, not certifi's bundle; `node --use-system-ca`, not Node's own list.
-- [Formatting and linting](code/formatting.md): 160 columns everywhere; Prettier, and Ruff for Python, from shared config files; CI checks.
-- [Code quality: local linters and Teamscale](code/code-quality.md): local linters as the first gate, Teamscale as the central analysis and pull-request vote; one shared profile per language for every repository; the same setting for every rule both know; doubled structure limits for test code.
+- [Formatting](code/formatting.md): 160 columns everywhere; Prettier, Ruff for Python and `gofmt` from shared config files; CI checks the formatting, autofixers never gate.
+- [Code quality: Teamscale](code/code-quality.md): Teamscale is the only authority on code rules and its pull-request vote the gate; no linter as a CI gate; pre-commit analysis before a push; no `noqa`/`nolint`/`eslint-disable`, a wrong finding is marked in Teamscale; one shared profile per language; doubled structure limits for test code.
 - [Shared code lives once](code/shared-code-lives-once.md): code needed in a second package moves into the shared package and both use it; never copied, never an underscore name imported across packages; inside a package, a check written twice becomes one named guard or wrapper.
 - [Tests keep their data in temporary directories](code/tests-temp-dirs.md): the test setup points the data directory at a temporary one for every test; nothing writes the app's real data directory.
 
