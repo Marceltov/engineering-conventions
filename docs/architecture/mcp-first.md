@@ -25,7 +25,7 @@ flowchart LR
 
 Every surface is a thin adapter over one domain layer.
 
-- **`backend/` is framework-free** and the frontend imports it only through `backend/index.ts`. ESLint enforces the boundary with `no-restricted-imports`: no `next` or `react` inside `backend/`, no deep imports into it from `app/` or `components/`.
+- **`backend/` is framework-free** and the frontend imports it only through `backend/index.ts`. The boundary is the repository's architecture model in Teamscale ([Code quality: Teamscale](../code/code-quality.md)): no `next` or `react` inside `backend/`, no deep imports into it from `app/` or `components/`; a violation is a finding in the pull request's vote.
 - **A feature lands over MCP first**: the tool, its description and what it returns. REST and the pages follow in the same or a later change.
 - **Every tool result carries `guidance: string[]`**: short English instructions built from what this call did (the default day it chose, the relationship that already existed, what a merge moved). It is written only in the tool layer, so REST stays plain data. What Claude needs _before_ a call stays in the descriptions; what only matters _after_ moves into `guidance`. It is declared in each tool's `outputSchema` and tested per tool. The name is `guidance`, not `next` (a list's page cursor is usually `next`) or `instructions` (MCP's own name for the server's text, which a client may drop); renamed from `next` on 2026-11-13.
 - **Tokens are bound to one surface**: an MCP token fails on REST and the other way round, and the browser cookie never works on MCP.

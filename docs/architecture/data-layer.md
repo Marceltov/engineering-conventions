@@ -24,13 +24,14 @@ The domain layer asks the data layer for a scope; only the data layer holds the 
 - **A scope comes from the session.** `scope(viewer)` returns a handle whose reads, updates and deletes on tenant tables are narrowed to the viewer's tenants, and whose inserts are stamped with the tenant. Domain functions take the viewer, never a tenant id passed by hand.
 - **Tables are either tenant tables or instance tables**, listed in the data layer. Tenant tables carry the tenant id. References between them include it (a composite key `(tenant_id, x_id) → x(tenant_id, id)`), so the schema itself refuses a row that points into another tenant. Instance tables (users, their settings, the tenants and their members) go through a separate handle.
 - **Jobs without a user run tenant by tenant**, each in a system scope for that tenant, never on a handle that sees everything.
-- **Lint enforces the layering**: `no-restricted-imports` keeps the database client, the connection and the migrations inside the data layer.
+- **Teamscale's architecture model enforces the layering**: in the repository's `.architecture` file only the data layer's component may reach the database client, the connection and the migrations; anything else that imports them is a violation Teamscale votes on (see [Code quality: Teamscale](../code/code-quality.md)).
 - **Tests enforce the tenant**: in tests the query builder gets a plugin that fails any query on a tenant table that doesn't compare the tenant id, raw SQL included. A schema test fails a table that is neither listed as an instance table nor carries the tenant id. A privacy test seeds two tenants and checks every read path keeps them apart.
 - **Item privacy inside a tenant** stays [one gate for every read](one-gate-for-every-read.md); the scope is the outer wall, the gate the inner one.
 
 ## Rules out
 
 - Importing the database client, the connection or the query builder (other than its types) outside the data layer.
+- The layering enforced by an ESLint `no-restricted-imports` rule instead of the architecture model.
 - A tenant id passed by hand into domain functions, or read from a request parameter instead of the session.
 - Raw SQL that reads a tenant table outside the data layer, or inside it without comparing the tenant id.
 - A plugin that silently adds the tenant filter to every query as the only guard: it rewrites queries out of sight, and subqueries, CTEs and inserts become edge cases. As a check in tests it is fine.

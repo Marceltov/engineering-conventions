@@ -37,6 +37,13 @@ Formatters, compilers, type checks and tests stay, because they are not a second
 - **The profiles are mostly right; they change rarely.** A single site where a rule is wrong is marked in Teamscale as _tolerated_ or _false positive_, with the reason. A rule goes off in the shared profile only when it is objectively wrong: it flags correct code by design, shown by the findings it produced. That change gets a dated line with the evidence in the description and holds for every repository.
 - **Formatting rules are off in Teamscale:** layout is the formatter's job.
 - **Test functions with speaking names need no doc comment** (decided 2026-12-06), in the `Tests` profiles: Python's doc-comment rule applies to `type | (method & !nameRegex(test_.*))`, TypeScript's adds `!(method & nameRegex(test.*))`; the Go profiles have no doc-comment rule.
+- **Layer boundaries are an architecture model in Teamscale, kept in the repository** (decided 2026-12-06). Which layer may import which (only the data layer touches the database, the domain layer imports no framework, pages reach the domain only through its entry module) is a file-based `.architecture` file, committed with the code in `teamscale/<name>.architecture` and changed in the same pull request as the structure it describes. It is modelled in Teamscale's architecture editor and saved with _Download Architecture_, not with _Save Architecture_, which would keep it only on the server. The shared profiles have _Architecture Conformance_ on: a violation is a red finding, a file no component maps is a yellow one, and both count in the pull request's vote. The model:
+    - **components** with include and exclude path patterns (regular expressions) that map files to them, nested where a layer has parts;
+    - **policies** between components: an _allow_ arrow for each dependency the layering permits; anything without an arrow is forbidden, and a _deny_ arrow forbids it inside an allowed pair;
+    - **the scope** the whole project's product code, test code excluded, so every product file belongs to a component.
+
+    For the [Next.js layering](../stacks/nextjs.md): components `Pages` (`app/.*`), `Components` (`components/.*`), `Domain entry` (`backend/index\.ts`), `Domain` (`backend/(?!db/).*`), `Data layer` (`backend/db/.*`); allow `Pages → Components`, `Pages → Domain entry`, `Components → Domain entry`, `Domain entry → Domain`, `Domain → Data layer`. The database client is reachable only from `Data layer`. That `Domain` imports no `next` or `react` is checked only when the profile's _Include 3rd-party dependencies_ is on, with components for those packages; it is off in the shared profiles today (2026-12-06), so until then review checks it.
+
 - **Structure limits,** the same for every product:
 
     | | Product code | Test code |
@@ -52,6 +59,7 @@ Formatters, compilers, type checks and tests stay, because they are not a second
 
 - ESLint, golangci-lint, staticcheck, `ruff check` (without `--fix`) or any other linter as a CI job or a required check.
 - A lint configuration of a repository's own: an ESLint rule set, a `.golangci.yml`, a `[lint]` selection beyond the shared `ruff.toml`, a hand-written rule that copies a Teamscale check.
+- A layer boundary enforced by a linter (`no-restricted-imports`, `depguard`), or an architecture kept only on the Teamscale server instead of in the repository.
 - `noqa`, `nolint`, `eslint-disable`, `//lint:ignore` or any other comment that silences a finding in the code.
 - A rule switched off in a profile because one site is awkward, or without a dated line and evidence in the description.
 - Pushing without the pre-commit analysis, and using pull request rounds to find out what Teamscale reports.
