@@ -1,6 +1,6 @@
 # A runner machine for each organization
 
-**Every GitHub organization whose repositories run CI has a runner machine of its own: org-scoped, ephemeral self-hosted runners from [github-runner](https://github.com/MarcelBruckner-Homelab/github-runner), each with its own Docker-in-Docker. Workflows pick them through [self-hosted-runner-selector](https://github.com/MarcelBruckner-Homelab/self-hosted-runner-selector) and fall back to GitHub-hosted runners, so no job ever waits for a machine that is off.** Decided 2026-12-07.
+**Every GitHub organization whose repositories run CI has a runner machine of its own: org-scoped, ephemeral self-hosted runners from [github-runner](https://github.com/MarcelBruckner-Homelab/github-runner), each with its own Docker-in-Docker. Workflows pick them through [self-hosted-runner-selector](https://github.com/Marceltov/self-hosted-runner-selector) and fall back to GitHub-hosted runners, so no job ever waits for a machine that is off.** Decided 2026-12-07.
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ A fast machine of one's own runs CI much faster than GitHub's hosted runners onc
         steps:
           - id: select
             if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-            uses: MarcelBruckner-Homelab/self-hosted-runner-selector@v1
+            uses: Marceltov/self-hosted-runner-selector@v1
             with:
               org: <org>
               primary-labels: self-hosted,docker
