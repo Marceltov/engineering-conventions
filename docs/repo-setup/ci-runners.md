@@ -15,17 +15,17 @@ flowchart LR
 
 ## Why
 
-A developer machine with Apple Silicon runs CI much faster than GitHub's hosted runners once it is warm. Measured on 2026-12-07 in Spanwire/station: the unit tests took 19 s instead of 56 s, the goreleaser snapshot 19 s instead of 60 s, with three jobs in parallel on three runners. A runner can only be registered with one organization (a fine-grained token covers one owner, and runner groups don't cross organizations), so each organization needs its own. The machine is not always on, so a workflow must never depend on it: `runs-on: self-hosted` alone queues a job for up to a day when the machine is off.
+A fast machine of one's own runs CI much faster than GitHub's hosted runners once it is warm. Measured on 2026-12-07 in Spanwire/station: the unit tests took 19 s instead of 56 s, the goreleaser snapshot 19 s instead of 60 s, with three jobs in parallel on three runners. A runner can only be registered with one organization (a fine-grained token covers one owner, and runner groups don't cross organizations), so each organization needs its own. The machine is not always on, so a workflow must never depend on it: `runs-on: self-hosted` alone queues a job for up to a day when the machine is off.
 
 ## How
 
-1. **Register the runners** on the machine, from a clone of github-runner (on a Mac with Docker Desktop):
+1. **Register the runners** on the machine, from a clone of github-runner (Linux with Docker, or Docker Desktop):
 
     ```bash
     cp .env.example .env   # GH_PAT: fine-grained, the org as owner, Self-hosted runners: Read and write
     ./register.sh --scope org --org <org> --name <machine> --labels docker --ephemeral
     ./register.sh --scope org --org <org> --name <machine> --labels docker --ephemeral --count 2
-    ./install-launchd.sh   # hourly prune of the Docker-in-Docker caches (install-cron.sh on Linux)
+    ./install-cron.sh      # hourly prune of the Docker-in-Docker caches (install-launchd.sh with Docker Desktop on macOS)
     ```
 
     One runner per job that should run in parallel (three for a repository with three test jobs). Ephemeral runners re-register after every job; their container only restarts, so the toolchains (`/opt/hostedtoolcache`) and build caches stay, and only a new runner's first jobs download them. Check that every runner talks to its own daemon: `docker exec github-dind-<name> docker -H tcp://localhost:2375 info --format '{{.ID}}'` equals `docker exec github-runner-<name> docker info --format '{{.ID}}'`.
@@ -58,7 +58,7 @@ A developer machine with Apple Silicon runs CI much faster than GitHub's hosted 
 
     Job names stay as they are: the code-quality tool waits for them ([Working rules](../claude/session-rules.md)).
 
-4. **What moves:** checks, tests and builds that only produce a result. What stays on GitHub: jobs that publish (images, releases, pages) and jobs whose output must be of another architecture than the machine's, such as an amd64 image from an arm64 machine.
+4. **What moves:** checks, tests and builds that only produce a result. What stays on GitHub: jobs that publish (images, releases, pages) and jobs whose output must be of another architecture than the machine's, such as an amd64 image from an arm64 runner.
 
 5. **What a job has to allow for on the runner:**
     - A `services:` container publishes its port on the runner's Docker-in-Docker, not on `localhost`: take the host from `DOCKER_HOST` (`tcp://<host>:2375`), with `localhost` as the fallback for GitHub's runners.
@@ -77,4 +77,4 @@ A developer machine with Apple Silicon runs CI much faster than GitHub's hosted 
 
 ## Reference
 
-Spanwire: Spanwire/spanwire (Checks, Unit Tests, E2E Tests) and [Spanwire/station#24](https://github.com/Spanwire/station/pull/24), [#25](https://github.com/Spanwire/station/pull/25) (Checks, Unit Tests, goreleaser), on three runners on one Mac since 2026-12-07.
+Spanwire: Spanwire/spanwire (Checks, Unit Tests, E2E Tests) and [Spanwire/station#24](https://github.com/Spanwire/station/pull/24), [#25](https://github.com/Spanwire/station/pull/25) (Checks, Unit Tests, goreleaser), on three runners on one machine since 2026-12-07.
