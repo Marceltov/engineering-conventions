@@ -61,6 +61,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Diagrams](repo-setup/diagrams.md): sequences, flows and structures as small Mermaid diagrams, in the site's palette, with a sentence of reading.
 - [Charts](repo-setup/charts.md): numbers drawn as charts from the data the page holds, with the table kept as the table view.
 - [Dependabot with auto-merge](repo-setup/dependabot.md): small bumps merge once CI is green.
+- [A runner machine for each organization](repo-setup/ci-runners.md): ephemeral self-hosted runners with their own Docker-in-Docker per org, picked by a selector that falls back to GitHub-hosted runners; never a fork's code on them.
 - [Releases](repo-setup/releases.md): a version tag builds the image and the release; its notes live only on GitHub.
 - [Security setup](repo-setup/security.md): private reports, secret and code scanning, a daily audit, and an SBOM and provenance on every release; `SECURITY.md` says it.
 - [Contributor licence agreement](repo-setup/cla.md): every non-permissive product repository takes the Apache ICLA by pull request comment, enforced by a workflow; permissive libraries need none.
