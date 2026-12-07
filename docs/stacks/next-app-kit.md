@@ -7,7 +7,7 @@ flowchart TB
   app["The app: domain, tools, pages, class names, frame"] --> ui["next-app-kit-ui<br/>sign-in, consent and account pages"]
   app --> kit["next-app-kit<br/>the parts behind them, one entry point each"]
   ui -. "types only" .-> kit
-  kit --> sesamcp["Sesamcp<br/>sign-in, tokens, MCP"]
+  kit --> sesamcp["SesaMCP<br/>sign-in, tokens, MCP"]
 ```
 
 ## Why
@@ -30,7 +30,7 @@ What the kit holds, and how each part is called, is in [its README](https://gith
 - **Pages:** the app writes the frame (logo, ground, layout) and one file of class names, its _look_. The kit's cards bring no class of their own. An app's own cards stand beside them in the same layout.
 - **Words:** the kit has German and English and the mail in both. An app replaces single words where its own fit better ([Language and internationalization](../code/language.md)).
 - **What is missing goes into the kit,** as a pull request there and a release, then a version bump in the apps: a card, a word, a class name to hang a style on, a fix. What can't be done yet is an issue on the kit.
-- **The licence is AGPL-3.0,** because Sesamcp's is. Decide an app's own licence, and what it is sold under, with that in mind ([Releases](../repo-setup/releases.md), [CLA](../repo-setup/cla.md)).
+- **The licence is AGPL-3.0,** because SesaMCP's is. Decide an app's own licence, and what it is sold under, with that in mind ([Releases](../repo-setup/releases.md), [CLA](../repo-setup/cla.md)).
 - **An app not moved yet** has an issue that names the modules to move. Until then a fix made in the kit is carried over by hand.
 
 ## Rules out
@@ -44,4 +44,4 @@ What the kit holds, and how each part is called, is in [its README](https://gith
 
 ## Reference
 
-next-app-kit: `examples/minimal` (the smallest app, every page included), ADR 0002 (Sesamcp underneath), ADR 0004 (why the pages are in the kit, and in a second package; Marceltov/next-app-kit#17), ADR 0005 (components without styling). A private app moved all its pages over on 2026-11-30.
+next-app-kit: `examples/minimal` (the smallest app, every page included), ADR 0002 (SesaMCP underneath), ADR 0004 (why the pages are in the kit, and in a second package; Marceltov/next-app-kit#17), ADR 0005 (components without styling). A private app moved all its pages over on 2026-11-30.
