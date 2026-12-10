@@ -2,6 +2,8 @@
 line-length = 160  # 160 everywhere: .editorconfig, .prettierrc.json, ruff.toml
 
 [lint]
+# Only what `ruff check --fix` may fix (import order, pyupgrade, simple rewrites); never a CI gate.
+# The rules themselves live in Teamscale: code/code-quality.md.
 # pycodestyle, Pyflakes, import order, pyupgrade, bugbear, simplify, Ruff's own rules.
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
 

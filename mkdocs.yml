@@ -26,8 +26,8 @@ nav:
       - Accessibility: code/accessibility.md
       - Icons: code/icons.md
       - HTTPS clients trust the OS certificate store: code/https-clients.md
-      - Formatting and linting: code/formatting.md
-      - "Code quality: local linters and Teamscale": code/code-quality.md
+      - Formatting: code/formatting.md
+      - "Code quality: Teamscale": code/code-quality.md
       - Shared code lives once: code/shared-code-lives-once.md
       - Tests keep their data in temporary directories: code/tests-temp-dirs.md
   - Repository setup:
