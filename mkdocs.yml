@@ -45,6 +45,7 @@ nav:
       - Charts: repo-setup/charts.md
       - Dependabot with auto-merge: repo-setup/dependabot.md
       - A runner machine for each organization: repo-setup/ci-runners.md
+      - CI writes only what a job needs: repo-setup/ci-runner-writes.md
       - Releases: repo-setup/releases.md
       - Security setup: repo-setup/security.md
       - Contributor licence agreement: repo-setup/cla.md
