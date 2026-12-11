@@ -63,6 +63,7 @@ A fast machine of one's own runs CI much faster than GitHub's hosted runners onc
 5. **What a job has to allow for on the runner:**
     - A `services:` container publishes its port on the runner's Docker-in-Docker, not on `localhost`: take the host from `DOCKER_HOST` (`tcp://<host>:2375`), with `localhost` as the fallback for GitHub's runners.
     - Caches that hold binaries carry `runner.arch` in their key (a browser for Playwright, native modules).
+    - The runner keeps its state between jobs: a job writes only what it needs ([CI writes only what a job needs](ci-runner-writes.md)).
     - A test that passes on GitHub only because of its timing fails here: an accessibility check that runs while a dialog still fades in measures its text through the opacity. Wait for the condition (`element.getAnimations()` finished), never for a fixed time.
 
 6. **A public repository** also needs: the runner group allows public repositories (_Settings → Actions → Runner groups_), and fork pull requests need approval from **all** outside contributors (_Settings → Actions → General_). The fork condition in `choose-runner` keeps fork pull requests on GitHub, but a fork can change `runs-on` in its own branch, so the approval is the gate.
