@@ -21,6 +21,7 @@ The rules, as the hook gives them to each session ([`hooks/session-start.md`](ht
 - **Narrow reads:** read a file by range when you know where to look; don't re-read a file you've read or just edited.
 - **Narrow searches:** from the most likely path outward; don't sweep unrelated directories.
 - **Subagents where work splits** into independent parts: several repositories, or a broad search whose files shouldn't fill the main context. A handful of tool calls needs none. Each gets a full brief, and its report is checked before it is passed on. A search-only agent runs on the smallest model (`model: haiku`).
+- **Vision and values before design** (decided 2026-12-12): before designing in a project, read its vision and values (`docs/vision.md`, `docs/values.md`, or where its `CLAUDE.md` points). A design a values point rules out is raised before it is built: the design changes, or the point is outdated and changes first, with the maintainer. Values are checked against the vision, not followed blindly. See [Vision, values and roadmap pages](../repo-setup/vision-values-and-roadmap.md).
 - **No brainstorming** for small, clearly specified changes.
 - **A small `CLAUDE.md`**: commands and rules only, task-specific detail in a project skill (see [CLAUDE.md](../repo-setup/claude-md.md)).
 - **`/clear` between tasks:** when a task is done (shipped, merged or answered) and the next request is unrelated, say so.

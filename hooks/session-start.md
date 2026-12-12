@@ -11,6 +11,7 @@ These working rules apply in every repository. Where a repository's CLAUDE.md or
 - Read files by range when you know where to look. Don't re-read a file you've read or just edited.
 - Search from the most likely path outward; don't sweep unrelated directories.
 - Use subagents when work splits into independent parts (several repositories, a broad search); do a handful of tool calls yourself. For search-only agents pass `model: haiku`.
+- Before designing in a project, read its vision and values (`docs/vision.md`, `docs/values.md`, or where its CLAUDE.md points). A design a value rules out is raised before it's built; a value the vision has outgrown is changed, not followed blindly.
 - Skip brainstorming for small, clearly specified changes.
 - Keep CLAUDE.md small: commands and non-obvious rules only. Put task-specific detail (recipes, style guides, background) in a project skill under `.claude/skills/<name>/SKILL.md` and leave a one-line pointer. When a CLAUDE.md you work in has grown such sections, offer to split them out.
 - When a task is done (shipped, merged, or answered) and the next request is unrelated, tell me to `/clear` first.

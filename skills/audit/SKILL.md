@@ -10,7 +10,7 @@ The conventions are the pages in this plugin's `docs/` folder (two levels up fro
 ## 1. Set up
 
 - **The repository:** the working directory, unless the user names another one. Note its kind: an app with a web UI, an MCP server, a library, a docs site, an infrastructure repository. The kind decides which pages apply.
-- **The repository wins:** read its `CLAUDE.md`, its `docs/values.md` (if any) and its ADRs first. A difference they decide on purpose counts as _doesn't apply_, with the ADR or line as the reason, not as a gap.
+- **The repository wins:** read its `CLAUDE.md`, its `docs/vision.md` and `docs/values.md` (if any) and its ADRs first. A difference they decide on purpose counts as _doesn't apply_, with the ADR or line as the reason, not as a gap.
 - **The pages:** take the list from `docs/index.md`, every section. Skip the pages about Claude itself (`claude/`) unless the user asks for them.
 
 ## 2. Check each page

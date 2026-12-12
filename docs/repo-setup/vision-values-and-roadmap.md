@@ -1,10 +1,31 @@
-# Values and roadmap pages
+# Vision, values and roadmap pages
 
-**Every project has two pages in its docs: a values page, what it stands for, and a roadmap page, what is planned.** The values page is the yardstick every change is judged against; the roadmap says where the project is going, inside those values. Decided 2026-10-29.
+**Every project has three pages in its docs: a vision, where it is going; a values page, what it stands for on the way; and a roadmap, the steps that get it there.** The vision comes first, the values follow from it, and the roadmap carries it out. Values and roadmap decided 2026-10-29 and 2026-10-30; the vision added 2026-12-12.
 
 ## Why
 
 Without written values, every review argues from taste, and a project drifts toward whatever was easiest to build. A values point that says what it rules out settles a review in one line ("this breaks V2"). The roadmap keeps plans next to the reasons for them, each one tied to the value it serves.
+
+Values alone are not enough. On 2026-12-12 a design for Spanwire went three rounds (a station serving a browser window, encryption through the hub, a second hub on a laptop) before it was clear what the product is for: its vision had grown while it was built, but sat in a file in the code repository that nobody was required to read, and its values still described the earlier, smaller product. A vision written down first says what the values are for, so they can be checked against it and updated when the vision grows, instead of being followed blindly.
+
+```mermaid
+flowchart LR
+  V["Vision<br/>where it is going"] --> W["Values<br/>what it stands for"]
+  W --> R["Roadmap<br/>the steps"]
+  R -->|"a step, an issue, a pull request"| C["the code"]
+  C -.->|"what was learned"| V
+```
+
+## The vision page
+
+Title "Where \<project\> is heading" or "Vision", the first page after Home in the docs nav (`docs/vision.md`).
+
+- **Opening (one paragraph):** what the project becomes when it succeeds, in plain words, for whom, and the one problem it solves for them.
+- **A few sections, each one idea:** who uses it and how; what it consists of (its parts and where each runs); where its limits are (what it will not be). Short prose, a diagram where the idea has a shape. No features lists and no dates: the roadmap has the steps.
+- **What follows:** two to five sentences on what this means for the values and the design, so a reader sees why a value exists.
+- **Open questions:** what is not decided yet, each with its issue.
+- It is direction, not a plan: decisions are in ADRs, work in issues, steps on the roadmap.
+- **When the vision changes, the values are checked against it in the same pull request:** a point the new vision outgrows is changed or retired (with its number kept), and a new idea that needs a line gets one. A vision change is the maintainer's call, like a values change.
 
 ## The values page
 
@@ -17,8 +38,8 @@ Title "What \<project\> stands for", right after Home in the docs nav (`docs/val
     - **Principles that follow**: the design rules that come out of the above.
 - **Each point:** a heading `Vn. Title`, prose (the statement, then what it means in practice), a bold **Rules out:** line listing concretely what it excludes, and an **ADRs:** line linking the decisions behind it. No examples sections, no "we will / we won't" lists.
 - **Closing section "Changing this page":** points keep their numbers so reviews and issues citing them stay right; a change needs the maintainer's approval and says why in its pull request; weakening a line never crossed is a change to what the project is.
-- **`CLAUDE.md`** gets one rule: changes are judged against `docs/values.md`, and a review names the point it touches.
-- Write points so they leave room for what is planned.
+- Write points so they leave room for what is planned, and so they follow from the vision: a point the vision no longer needs is retired, not kept out of habit.
+- **The intro links the vision:** the values say what the project stands for on the way there.
 
 ## The roadmap page
 
@@ -50,11 +71,18 @@ The hook reads the data file and puts the timeline where the marker is; the site
 - **Parked** (considered and wanted, but not needed yet) and **Decided against** (with the reason, often a value it would break): text under the timeline.
 - **Keep it true:** the timeline is rendered from `docs/roadmap.yml` (on GitHub, read that file); the pull request that finishes a step sets `status: done`, replaces `when` with a `date`, adds its link and moves it to the top of the shipped entries; the pull request that changes the plan changes the file.
 - **Every step has an issue** (create one when it doesn't) **and names the value point it serves.** Check that every value link matches the anchor MkDocs generates for that heading.
-- **`CLAUDE.md`** gets one rule: the roadmap is `docs/roadmap.yml`, and the pull request that finishes or changes a step updates it.
+- **The intro links the vision**, and each step serves a part of it as well as a value.
+
+## In `CLAUDE.md`
+
+One rule for all three, near the top: "Before designing, read `docs/vision.md` and `docs/values.md`; changes are judged against them, and a review names the point it touches. The roadmap is `docs/roadmap.yml`; the pull request that finishes or changes a step updates it." Where the docs live in another repository, the rule links them there. A design that a values point rules out is raised before it is built: either the design changes, or the point is outdated and changes first.
 
 ## Rules out
 
-- A project without a values page, or a values point without a **Rules out:** line.
+- A project without a vision, a values page or a roadmap page.
+- A vision kept outside the docs (a `VISION.md` in the code, a wiki page) where sessions are not told to read it.
+- A vision change that leaves the values unchecked, or values followed although the vision has outgrown them.
+- A values point without a **Rules out:** line.
 - Renumbering values points.
 - Roadmap steps without an issue or a value point, or planned steps with dates.
 - A roadmap as plain text, or one that drops what shipped.
@@ -63,4 +91,4 @@ The hook reads the data file and puts the timeline where the marker is; the site
 
 ## Reference
 
-notefeed's values page ([docs.notefeed.me/values](https://docs.notefeed.me/values/)); passageway's roadmap (the reference for the timeline); freundebuch's values page and timeline (Marceltov/freundebuch#94); mcp-login-oauth's values and timeline.
+Spanwire's vision, values and roadmap (Spanwire/docs, the pull request that brought the vision in); notefeed's values page ([docs.notefeed.me/values](https://docs.notefeed.me/values/)); passageway's roadmap (the reference for the timeline); freundebuch's values page and timeline (Marceltov/freundebuch#94); mcp-login-oauth's values and timeline.

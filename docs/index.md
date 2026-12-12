@@ -49,7 +49,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 **Repository setup**
 
 - [CLAUDE.md](repo-setup/claude-md.md): commands, architecture and rules for every session.
-- [Values and roadmap pages](repo-setup/values-and-roadmap.md): what a project stands for and where it is going.
+- [Vision, values and roadmap pages](repo-setup/vision-values-and-roadmap.md): where a project is heading, what it stands for, and the steps.
 - [Where a repository lives](repo-setup/where-a-repo-lives.md): a named product has its own org and image namespace; new projects start under the personal account.
 - [Architecture decisions](repo-setup/adrs.md): MADR files in `docs/adr/`.
 - [Issues and ideas](repo-setup/issues-and-ideas.md): open issues are work we mean to do; ideas for later are discussions in _Ideas_.

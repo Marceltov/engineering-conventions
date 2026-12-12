@@ -1,6 +1,6 @@
 # What engineering-conventions stands for
 
-engineering-conventions holds the standing rules for how Marcel Bruckner builds software, read by people and loaded by Claude. This page says what it will stay, whoever reads it and whatever it grows into.
+engineering-conventions holds the standing rules for how Marcel Bruckner builds software, read by people and loaded by Claude. This page says what it will stay on the way to its [vision](vision.md), whoever reads it and whatever it grows into.
 
 It is for anyone deciding whether to follow these conventions, or a repository that does, and it is the yardstick for every change to them: a contribution, from a person or an AI, is judged against these points, and a review names the one it touches ("this breaks V3").
 
