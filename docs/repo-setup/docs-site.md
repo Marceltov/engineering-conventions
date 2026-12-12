@@ -4,7 +4,7 @@
 
 ## Why
 
-Docs split between a long README and a site drift apart. One place, built with `--strict`, catches broken links before they ship, and the site gives the values page, the roadmap and the ADRs a home that people actually read.
+Docs split between a long README and a site drift apart. One place, built with `--strict`, catches broken links before they ship, and the site gives the vision, the values page, the roadmap and the ADRs a home that people actually read.
 
 ## How
 
@@ -17,7 +17,7 @@ Docs split between a long README and a site drift apart. One place, built with `
 
 - **Its own domain:** every site is served at `<repo>.marceltov.de`, and links to it use that address, never `marceltov.github.io/<repo>`, which only redirects.
 - **README links are absolute** (the docs site or GitHub), because the README is also shown on PyPI and npm, where links into the repository lead nowhere.
-- **The menu is grouped**, as in passageway: Home and the values page, then sections such as _Start_, _Guides_, _Reference_, _Contributing_ (development, roadmap) and _Decisions_ (the ADRs). Each page's heading matches its menu entry. No flat list of every page.
+- **The menu is grouped**, as in passageway: Home, the vision and the values page, then sections such as _Start_, _Guides_, _Reference_, _Contributing_ (development, roadmap) and _Decisions_ (the ADRs). Each page's heading matches its menu entry. No flat list of every page.
 
 ## Design
 

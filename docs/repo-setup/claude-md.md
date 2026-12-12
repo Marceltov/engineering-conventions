@@ -26,7 +26,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - where migrations live
 
 ## Rules
-- What <project> stands for is `docs/values.md`: changes are judged against it, and a review names the point it touches.
+- Before designing, read `docs/vision.md` (where <project> is heading) and `docs/values.md` (what it stands for): changes are judged against them, and a review names the point it touches. The roadmap is `docs/roadmap.yml`.
 - Follows Marceltov/engineering-conventions; the rules here win where they differ.
 - Files that must change together (config, `.env.example`, the configuration docs).
 - Language of code and UI.

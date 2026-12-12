@@ -11,6 +11,7 @@ hooks:
 
 nav:
   - Home: index.md
+  - Where engineering-conventions is heading: vision.md
   - What engineering-conventions stands for: values.md
   - Where engineering-conventions is going: roadmap.md
   - Architecture:
@@ -32,7 +33,7 @@ nav:
       - Tests keep their data in temporary directories: code/tests-temp-dirs.md
   - Repository setup:
       - CLAUDE.md: repo-setup/claude-md.md
-      - Values and roadmap pages: repo-setup/values-and-roadmap.md
+      - Vision, values and roadmap pages: repo-setup/vision-values-and-roadmap.md
       - Where a repository lives: repo-setup/where-a-repo-lives.md
       - Architecture decisions: repo-setup/adrs.md
       - Issues and ideas: repo-setup/issues-and-ideas.md

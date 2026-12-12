@@ -7,7 +7,7 @@ description: Add, change or retire one of Marcel Bruckner's engineering conventi
 
 The conventions live in one place: the Markdown pages in `docs/` of [Marceltov/engineering-conventions](https://github.com/Marceltov/engineering-conventions), published as the site and read by the `engineering-conventions` skill. A new standing rule goes there as a pull request, not into a wiki, a memory file or one repository's `CLAUDE.md`.
 
-Its values (`docs/values.md`) are the yardstick here; name the point a change touches.
+Its vision (`docs/vision.md`) and values (`docs/values.md`) are the yardstick here; name the point a change touches.
 
 ## Before writing
 
