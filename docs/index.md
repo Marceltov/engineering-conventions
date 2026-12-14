@@ -67,7 +67,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [CI runs the tests](repo-setup/ci-runs-the-tests.md): the whole suite, unit and end-to-end, runs in CI on every pull request; locally only the unit tests a change touches, an end-to-end spec only when CI shows it failing.
 - [Releases](repo-setup/releases.md): a version tag builds the image and the release; its notes live only on GitHub.
 - [Security setup](repo-setup/security.md): private reports, secret and code scanning, a daily audit, and an SBOM and provenance on every release; `SECURITY.md` says it.
-- [Contributor licence agreement](repo-setup/cla.md): every non-permissive product repository takes the Apache ICLA by pull request comment, enforced by a workflow; permissive libraries need none.
+- [Contributor licence agreement](repo-setup/cla.md): every non-permissive product repository takes the Apache ICLA by pull request comment, enforced by a workflow that an Actions policy allows `pull_request_target`; permissive libraries need none.
 - [Deploying with Docker Compose](repo-setup/deployment.md): the server runs the published image from `compose.yaml` and one `.env` file; nothing is built there, every image follows `:latest`, and data that must survive is a bind mount.
 - [Mail on a product's domain](repo-setup/mail.md): one catch-all mailbox people read, role addresses as aliases; the app logs in as that mailbox and sends from its own alias; SPF, DKIM, DMARC.
 - [Operator pages](repo-setup/operator-pages.md): imprint, privacy, terms and pricing words as the operator's Markdown files named by settings; public texts in `stacks`, contracts in `legal`, the operator guide on the internal docs site.
