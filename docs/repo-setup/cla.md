@@ -55,6 +55,19 @@ A Developer Certificate of Origin (`Signed-off-by`) is not enough: it says the c
   gh api $R/git/refs -f ref=refs/heads/cla-signatures -f sha=$commit
   ```
 
+- **The repository allows the workflow its event.** Since 2026-12-02 GitHub blocks `pull_request_target` in public repositories unless an Actions policy allows it. Without one the workflow fails at startup (`startup_failure`, "GitHub restricts `pull_request_target` on public repositories by default"), its check never reports, and the required check keeps every pull request from merging. A repository policy allows it for `cla.yml` alone, created with the workflow:
+
+  ```sh
+  gh api -X POST -H "X-GitHub-Api-Version: 2026-03-10" repos/<owner>/<repo>/actions/policies --input - <<'JSON'
+  {"name": "CLA may run on pull_request_target", "enforcement": "active",
+   "conditions": {"workflow_path": {"include": [".github/workflows/cla.yml"], "exclude": []}},
+   "rules": [{"type": "restrict_action_events",
+              "parameters": {"allowed_events": ["pull_request_target", "issue_comment"]}}]}
+  JSON
+  ```
+
+  The workflow may use the event safely because it never checks out or runs the pull request's code. A pull request opened before the policy existed gets its check after a close and reopen (a re-run of a run that failed at startup isn't possible).
+
 - **Libraries under MIT or a similar permissive licence need none:** anyone, the maintainer included, may already use them under any terms. A repository with permissive parts beside the product (an SDK, protocols) says in `CONTRIBUTING.md` that those parts, or a plugin in one's own repository, need no agreement.
 
 ## Rules out
@@ -64,8 +77,9 @@ A Developer Certificate of Origin (`Signed-off-by`) is not enough: it says the c
 - A DCO or a licence header in place of the agreement.
 - Collecting anything beyond the comment: names, addresses or signatures on paper.
 - An agreement written from scratch where the Apache one fits.
+- `cla.yml` in a public repository without the Actions policy that allows its `pull_request_target`, or a policy that allows the event for every workflow instead of `cla.yml` alone.
 - A `cla-signatures` branch made from `main`, or the signatures kept anywhere but the project's own repository (a shared repository needs a personal access token in every organization and ties one project's records to the others).
 
 ## Reference
 
-passageway: `CLA.md`, `CONTRIBUTING.md` and `.github/workflows/cla.yml` (passageway #97). notefeed and Gamepanion follow (Marceltov/engineering-conventions#21); noticebox follows (noticebox #36). notefeed's `cla-signatures` branch is the first that holds only `signatures.json` (2026-11-12, found when notefeed#351 was the first pull request its check ran on).
+passageway: `CLA.md`, `CONTRIBUTING.md` and `.github/workflows/cla.yml` (passageway #97). notefeed and Gamepanion follow (Marceltov/engineering-conventions#21); noticebox follows (noticebox #36). notefeed's `cla-signatures` branch is the first that holds only `signatures.json` (2026-11-12, found when notefeed#351 was the first pull request its check ran on). The Actions policy: Spanwire/station first (2026-12-04), then Marceltov/sesamcp (2026-12-07); getpassageway/passageway, notefeed, Gamepanion and Marceltov/books-invoiceninja on 2026-12-14, after their checks had failed at startup since GitHub began enforcing the default. noticebox still lacks it.
