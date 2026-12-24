@@ -19,6 +19,7 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 
 - **Local, as in [Formatting and linting](formatting.md):** the shared configuration files, the formatter on save, the checks in CI as required checks. They are the first gate and fix things mechanically.
 - **Teamscale project per repository,** connected to the repository on GitHub, with the coverage partitions and voting jobs named as in the [working rules](../claude/session-rules.md) (`Unit Tests`, `E2E Tests`).
+- **The project is named after its repository, owner first:** the name is `<owner>/<repository>` exactly as on GitHub (`Marceltov/karakeep-trilium-sync`, `Spanwire/station`), the public ID the same in lowercase with `-` for the slash (`marceltov-karakeep-trilium-sync`, `spanwire-station`). One name says which repository a project is, across owners; the ID follows from the repository, so its Teamscale configuration, the CI upload and the Teamscale plugin find the project without a lookup; and two owners' repositories of the same name (two `docs`) don't collide. A project that analyses something other than one repository is out of scope. The rule holds for new projects; an existing project that is renamed keeps its old ID as an extra public ID, so links and uploads that use it keep working.
 - **One shared analysis profile per language, not per product:** `Conventions <Language>` for product code and `Conventions <Language> Tests` for test code, built on Teamscale's default for the language (`Conventions Go` on `Go (default)`). Every repository in that language uses them; a repository has no profile of its own and no thresholds of its own. A setting that is wrong for one repository is wrong for all of them, so it changes in the shared profile, for everyone. A profile owns only the options it changes, and its description lists every change as a dated bullet with the reason, so the profile explains itself:
 
     ```text
@@ -52,8 +53,11 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 - Editing Teamscale's default profiles, or a profile change without a dated line in its description.
 - Test code analysed under the product-code profile, without a code scope of its own.
 - Structure rules switched off for test code: they are relaxed, not off.
+- A new Teamscale project for one repository named or with a public ID other than `<owner>/<repository>` and `<owner>-<repository>` in lowercase, or a renamed one that drops its old ID.
 - Teamscale instead of local linting, or local linting instead of Teamscale.
 
 ## Reference
 
 Spanwire/spanwire (`Conventions JavaScript/TypeScript` and its `Tests` profile) and Spanwire/station (`Conventions Go` and `Conventions Go Tests`), set up 2026-12-05, with code scopes for test code and the connectors voting on their test jobs (`Unit Tests`, and `E2E Tests` where there is one). Comparing their local linter settings with these profiles is the next step.
+
+The project names were decided 2026-12-24; Marceltov/karakeep-trilium-sync is the first project named this way, and the projects set up before keep their names until they are renamed.
