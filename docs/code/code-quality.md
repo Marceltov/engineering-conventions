@@ -60,4 +60,4 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 
 Spanwire/spanwire (`Conventions JavaScript/TypeScript` and its `Tests` profile) and Spanwire/station (`Conventions Go` and `Conventions Go Tests`), set up 2026-12-05, with code scopes for test code and the connectors voting on their test jobs (`Unit Tests`, and `E2E Tests` where there is one). Comparing their local linter settings with these profiles is the next step.
 
-The project names were decided 2026-12-24; Marceltov/karakeep-trilium-sync is the first project named this way, and the projects set up before keep their names until they are renamed.
+The project names were decided 2026-12-24: Marceltov/karakeep-trilium-sync was the first project set up this way, and the same day the ten projects before it were renamed, each keeping its old ID (`station` is now `spanwire-station`, and `station` still works).
