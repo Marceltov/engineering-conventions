@@ -12,6 +12,8 @@ Sessions ran the full test suite and the end-to-end tests locally, often more th
 
 On 2026-12-12 several sessions worked in parallel on one machine, which also hosts the self-hosted CI runners, and each ran its end-to-end tests locally: a web app server, a database container and headless browsers apiece. The machine ran out of memory, swapped onto storage it shares with other services, and stalled them all. End-to-end tests need a whole stack, and the runners already provide one per job. So since then, end-to-end tests run in CI only. Locally a session runs the unit tests its change touches; an end-to-end spec only when CI shows it failing, and then only that spec, to find the cause.
 
+Specs and plans were never to be committed since 2026-12-01, but only the page on ADRs said so. The superpowers skills tell a session to commit them to `docs/superpowers/`, unless the user prefers otherwise, and a session that hadn't read the page did: on 2026-12-24 a spec and a plan were merged into a repository again. So since 2026-12-25 the rule is given to every session.
+
 ## How
 
 The rules, as the hook gives them to each session ([`hooks/session-start.md`](https://github.com/Marceltov/engineering-conventions/blob/main/hooks/session-start.md)):
@@ -23,6 +25,7 @@ The rules, as the hook gives them to each session ([`hooks/session-start.md`](ht
 - **Subagents where work splits** into independent parts: several repositories, or a broad search whose files shouldn't fill the main context. A handful of tool calls needs none. Each gets a full brief, and its report is checked before it is passed on. A search-only agent runs on the smallest model (`model: haiku`).
 - **Vision and values before design** (decided 2026-12-12): before designing in a project, read its vision and values (`docs/vision.md`, `docs/values.md`, or where its `CLAUDE.md` points). A design a values point rules out is raised before it is built: the design changes, or the point is outdated and changes first, with the maintainer. Values are checked against the vision, not followed blindly. See [Vision, values and roadmap pages](../repo-setup/vision-values-and-roadmap.md).
 - **No brainstorming** for small, clearly specified changes.
+- **ADRs instead of `docs/superpowers/`** (in every session since 2026-12-25): where a skill says to write and commit a spec or design doc, the decision becomes an ADR in `docs/adr/`, `status: proposed` until the user approves it. A plan stays an uncommitted working file. See [Architecture decisions](../repo-setup/adrs.md).
 - **A small `CLAUDE.md`**: commands and rules only, task-specific detail in a project skill (see [CLAUDE.md](../repo-setup/claude-md.md)).
 - **`/clear` between tasks:** when a task is done (shipped, merged or answered) and the next request is unrelated, say so.
 - **A process check that can't match itself:** "is it still running?" asks `systemctl is-active <unit>` or `pgrep -x <name>` (the process name, not the command line). When only the command line will do, bracket one letter (`pgrep -f '[b]ackup.sh'`): the regex still matches `backup.sh`, but not the literal `[b]ackup.sh` in the checking shell, and no other plain copy of the pattern may be in that same shell. Run the check once by hand against a host known to be idle before a loop waits on it.
@@ -71,6 +74,7 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - A workflow that runs on pull requests without `cancel-in-progress` for them.
 - Generic job names such as `check`, and a coverage partition named differently from the job that uploads it.
 - A change made because somebody asked what a thing is.
+- A spec, design doc or plan committed because a skill says so.
 - Replies that recap the diff or open with preamble.
 - Rules for every session kept in a skill, which only loads when its description matches, or in a user-level `~/.claude/CLAUDE.md`, which isn't versioned or shared.
 

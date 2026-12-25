@@ -31,7 +31,7 @@ decision-makers: <who>
 - **Write it before the code**, as a pull request of its own when the decision is open, and mark it accepted when it is decided.
 - **Bad consequences are listed honestly**; they are what a later reader needs most.
 - ADRs are part of the docs site, under _Design decisions_ in the nav.
-- **Specs and plans are never committed** (decided 2026-12-01 for every repository): `docs/superpowers/` and `.superpowers/` are git-ignored. They are tools of the work. What they decided goes into an ADR, how the thing works into the docs, what is left to do into an issue.
+- **Specs and plans are never committed** (decided 2026-12-01 for every repository): `docs/superpowers/` and `.superpowers/` are git-ignored. They are tools of the work. Where a skill asks for a committed spec or design doc, write an ADR instead, `proposed` until the user approves it (a change that decides nothing architectural needs neither; its pull request describes it). What a plan decided goes into an ADR, how the thing works into the docs, what is left to do into an issue.
 - **A rename or a moved folder changes the living docs, never the ADRs:** they say how it was when it was decided.
 
 ## Rules out
