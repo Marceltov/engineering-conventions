@@ -1,38 +1,46 @@
-# Issues and ideas
+# Issues, pull requests and decisions
 
-**An open issue is work we mean to do. An idea we don't plan to build now is a discussion in the category _Ideas_; when it becomes work, an issue is made from it. `wontfix` means we won't do it, not "maybe later".** Decided 2026-11-13.
+**Everything we do is written down where everyone finds it: every idea and every piece of work is an issue in the project's issue tracker, every change is a pull request that names its issue, and what was decided is an ADR.** Decided 2026-12-25; until then an idea we didn't plan to build was a discussion instead of an issue (2026-11-13).
 
 ```mermaid
 flowchart LR
-  T[a thought] --> Q{do we mean to do it?}
-  Q -- yes --> I[issue]
-  Q -- not now --> D[discussion in Ideas]
-  Q -- never --> W[issue closed as not planned, label wontfix]
-  D -- becomes work --> I
+  T[an idea, a bug, a wish] --> I[issue, undecided]
+  I --> Q{do we do it?}
+  Q -- yes --> W[issue, planned]
+  Q -- not now --> I
+  Q -- never --> N[closed as not planned, with the reason]
+  W --> P[pull request that names the issue] --> M[merged, issue closed]
+  P -- what was decided --> A[ADR in the same pull request]
 ```
-
-The issue list is the work list; ideas stay findable, but out of it.
 
 ## Why
 
-On 2026-11-13 noticebox's issues mixed work in progress with ideas weighed and set aside the same day (a malware scan of uploads, an S3 store for files). Open, they read as work nobody does; closed as "not planned", they read as rejected and are hard to find again. An idea is something to talk about until someone decides to build it, which is what Discussions are for.
+Work is done by several people and many agent sessions, on several machines. A session ends, and what was only said in it is gone: the idea, the reason, the half-finished step. An issue, a pull request and an ADR outlast it, and together they answer what is wanted, what changed and why.
+
+Until 2026-12-25 ideas went into GitHub's Discussions, so that the issue list held only planned work. That split was one place too many: an idea had to be sorted before it could be written down, agents and boards read issues and not discussions, and the other issue trackers have no such thing. What the split was for, telling ideas from planned work, a status does better.
 
 ## How
 
-- **Turn Discussions on** in each repository (Settings → Features → Discussions, or `gh repo edit --enable-discussions`). GitHub creates an _Ideas_ category with them; use it, don't add another.
-- **File an idea** as a discussion in _Ideas_: what it is, what it would bring, what it costs, and why not now, with the date it was weighed. The reasoning is what makes it worth reading later.
-- **An issue that turns out to be an idea** moves: write the discussion (GitHub's "Convert to discussion" works too), comment on the issue with its link, close the issue as _not planned_.
-- **When an idea becomes work**, open an issue from the discussion ("Create issue from discussion") and link both ways. The discussion stays as the record of how it was weighed.
-- **`wontfix`** is for a request we decided against for good, closed as _not planned_ with the reason; the triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`) are for issues only.
+- **An idea is filed the moment it comes up**, also in the middle of other work: what it is, what it would bring, and what is open. It needs no decision first.
+- **The status says whether it is decided**, not the place: undecided until the maintainer picks it, then planned. With a GitHub Project that is its _Status_ field (_Inbox_, _Next_); without one, the label `idea` marks an undecided issue and is taken off when it is decided. Only planned work is started.
+- **An idea weighed and put off** stays open and undecided, with a comment that says why not now and the date.
+- **`wontfix`** is for what we decided against for good, closed as _not planned_ with the reason; the triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`) are for issues only.
+- **Work without an issue gets one before the pull request**, however small; two lines are enough. An issue that is there already is used, so look first.
 - **An issue for planned work holds everything needed to do it:** the decisions, the behaviour, the acceptance criteria and the scope. It never relies on a local plan or spec, which is not committed ([ADRs](adrs.md)). A tracking issue lists its steps as sub-issues.
+- **Every change is a pull request**, opened early as a draft, that names its issue ([Closing keywords](closing-keywords.md)). Nothing is pushed to the default branch. A repository may name an exception in its `CLAUDE.md`, such as notes that nobody reviews.
+- **Every pull request answers "what was decided?"** An [ADR](adrs.md) in the same pull request records it. One that decided nothing (a typo, a dependency update, a fix back to what the docs already say) says "No decision" in its description, so that a missing ADR is never an oversight.
+- **Private things stay private:** an issue in a public repository is public. An idea about something private goes to a private repository.
+- **Any issue tracker will do:** GitHub, GitLab, Gitea or Jira. One project has one, and it is named in its `CLAUDE.md` when it isn't the one beside the code.
 
 ## Rules out
 
-- Open issues for ideas nobody plans to build, labelled `idea` or otherwise.
+- An idea, a bug or a next step that is only in a chat, a session or an agent's memory.
+- Work started from an undecided issue.
+- A change without an issue, or pushed to the default branch without a pull request, where the repository names no exception.
+- A pull request that decided something and has neither an ADR nor the line "No decision".
 - Closing an idea as `wontfix` to get it out of the list.
-- An _Ideas_ discussion without the reason it waits.
 - An issue that can't be worked on without a file on somebody's machine.
 
 ## Reference
 
-noticebox: Discussions turned on, the malware-scan issue moved to [discussion #105](https://github.com/noticebox/noticebox/discussions/105), the S3 idea filed as [discussion #104](https://github.com/noticebox/noticebox/discussions/104).
+Spanwire/spanwire: ideas and work as issues, each change a pull request that names its issue, decisions in `docs/adr/` (more than 90). Marceltov/coordinator's ADR 0003: one GitHub Project over all repositories whose _Inbox_ is undecided and _Next_ is decided.
