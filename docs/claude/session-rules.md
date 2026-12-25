@@ -20,6 +20,7 @@ The rules, as the hook gives them to each session ([`hooks/session-start.md`](ht
 
 - **Small tool output:** quiet flags (`pytest -q`, `vitest --reporter=dot`), long output through `tail -n 40` or a targeted `grep`.
 - **Unit tests the change touches, end-to-end tests in CI:** locally, run only the unit tests that cover the change (the changed test files or packages), never the full suite. Unit tests you add or edit run locally before the push, only those files, with coverage on when the point is to close a coverage gap, until they pass and cover what they target. End-to-end tests run in CI, new and edited ones included: no local web app stack, database container or browser for them. Only when CI shows an end-to-end spec failing, run that one spec locally (`npx playwright test e2e/<file>.spec.ts`) to find the cause, and stop its stack afterwards. The convention behind it: [CI runs the tests](../repo-setup/ci-runs-the-tests.md). A change to CI itself (jobs, a matrix, artifacts, uploads) is checked in CI, not by running the suite locally, which also says nothing about a runner's environment. Push early as a draft pull request; CI runs the full suite and the end-to-end tests. Wait for it with one `gh pr checks <n> --watch` (or `gh run watch`) instead of running them again locally, and read only the failing job's log (`gh run view <id> --log-failed | tail -n 40`).
+- **Teamscale's checks are followed** (decided 2026-12-25), where a repository has them: they are part of CI, so a session waits for them, reads what they report, fixes the findings its change adds and closes its test gaps. What stays is named with its reason in the pull request. See [Code quality](../code/code-quality.md).
 - **Narrow reads:** read a file by range when you know where to look; don't re-read a file you've read or just edited.
 - **Narrow searches:** from the most likely path outward; don't sweep unrelated directories.
 - **Subagents where work splits** into independent parts: several repositories, or a broad search whose files shouldn't fill the main context. A handful of tool calls needs none. Each gets a full brief, and its report is checked before it is passed on. A search-only agent runs on the smallest model (`model: haiku`).
@@ -66,6 +67,7 @@ The hook runs on `startup|clear|compact|resume`, so the rules come back after `/
 - A subagent for what a handful of tool calls would do.
 - `pgrep -f`, `pkill -f` or `grep` on a plain pattern inside `ssh '…'`, `bash -c` or `docker exec`, and a wait loop whose check was never seen to report idle.
 - A decision, rule or fact that should last and is written only in an agent's memory.
+- A pull request reported as ready with a red Teamscale check and no word about it.
 - A failed command reported as done because its output went through a pipe.
 - Running the full suite locally before pushing, or again locally to check what CI already runs.
 - Running end-to-end tests locally (a web app stack, a database container, browsers) except the one spec CI shows failing, and leaving its stack running afterwards.

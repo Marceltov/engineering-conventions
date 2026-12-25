@@ -20,6 +20,11 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 - **Local, as in [Formatting and linting](formatting.md):** the shared configuration files, the formatter on save, the checks in CI as required checks. They are the first gate and fix things mechanically.
 - **Teamscale project per repository,** connected to the repository on GitHub, with the coverage partitions and voting jobs named as in the [working rules](../claude/session-rules.md) (`Unit Tests`, `E2E Tests`).
 - **The project is named after its repository, owner first:** the name is `<owner>/<repository>` exactly as on GitHub (`Marceltov/karakeep-trilium-sync`, `Spanwire/station`), the public ID the same in lowercase with `-` for the slash (`marceltov-karakeep-trilium-sync`, `spanwire-station`). One name says which repository a project is, across owners; the ID follows from the repository, so its Teamscale configuration, the CI upload and the Teamscale plugin find the project without a lookup; and two owners' repositories of the same name (two `docs`) don't collide. A project that analyses something other than one repository is out of scope. The rule holds for new projects; an existing project that is renamed keeps its old ID as an extra public ID, so links and uploads that use it keep working.
+- **Whoever opens the pull request follows the checks Teamscale puts on it** (decided 2026-12-25), as far as possible: _Findings_, _Test Gaps_ and _Test Coverage_. Read what each reports, not only its colour.
+    - A finding the change adds is fixed in the same pull request. One that is wrong at this place is marked in Teamscale with its reason (_tolerated_ or _false positive_).
+    - A test gap is closed with a test that checks the behaviour, not one that only runs the line.
+    - What can't reasonably be met stays, and the pull request says what and why. Code isn't made worse to turn a check green.
+    - A vote can come before all coverage is uploaded: judge it when every test job is done.
 - **One shared analysis profile per language, not per product:** `Conventions <Language>` for product code and `Conventions <Language> Tests` for test code, built on Teamscale's default for the language (`Conventions Go` on `Go (default)`). Every repository in that language uses them; a repository has no profile of its own and no thresholds of its own. A setting that is wrong for one repository is wrong for all of them, so it changes in the shared profile, for everyone. A profile owns only the options it changes, and its description lists every change as a dated bullet with the reason, so the profile explains itself:
 
     ```text
@@ -54,6 +59,7 @@ A linter only sees the file in front of it and only while someone runs it; it ha
 - Test code analysed under the product-code profile, without a code scope of its own.
 - Structure rules switched off for test code: they are relaxed, not off.
 - A new Teamscale project for one repository named or with a public ID other than `<owner>/<repository>` and `<owner>-<repository>` in lowercase, or a renamed one that drops its old ID.
+- A red Teamscale check merged without a word on why, or a test without an assertion written to close a gap.
 - Teamscale instead of local linting, or local linting instead of Teamscale.
 
 ## Reference
