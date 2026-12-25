@@ -37,7 +37,7 @@ nav:
       - Where a repository lives: repo-setup/where-a-repo-lives.md
       - Code worth keeping is on GitHub: repo-setup/code-worth-keeping.md
       - Architecture decisions: repo-setup/adrs.md
-      - Issues and ideas: repo-setup/issues-and-ideas.md
+      - Issues, pull requests and decisions: repo-setup/issues-and-ideas.md
       - Working files of design and browser tools: repo-setup/tool-working-files.md
       - Closing keywords stay in their repository: repo-setup/closing-keywords.md
       - Documentation site: repo-setup/docs-site.md
