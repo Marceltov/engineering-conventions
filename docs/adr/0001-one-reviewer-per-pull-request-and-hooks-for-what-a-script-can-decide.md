@@ -4,7 +4,7 @@ date: 2026-12-25
 decision-makers: Marcel Bruckner
 ---
 
-# A reviewer agent checks each pull request once, and a hook blocks what a script can decide
+# One reviewer per pull request, a hook for what a script can decide
 
 ## Context and Problem Statement
 
@@ -61,5 +61,7 @@ The reviewer ran on ten merged pull requests from six repositories on 2026-12-25
 | **Together** | **11** | **9** | **2** | **0** |
 
 Three of the ten had none. A run took 16 to 43 seconds and 0.18 to 0.38 US dollars at API prices. The two arguable ones are a missing ADR for a hand-written sanitizer and a deviation that the repository's ADR states without a reason. What it missed was not measured.
+
+It then ran on the pull request that adds it and found one more, rightly: this page's menu entry didn't match its heading.
 
 If sessions start to dismiss its reports as wrong, the agent's text is tightened or the reminder goes.

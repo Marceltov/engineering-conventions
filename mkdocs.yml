@@ -74,7 +74,7 @@ nav:
       - Long-running data jobs: claude/long-running-data-jobs.md
       - Publishing a plugin to the marketplace: claude/marketplace.md
   - Design decisions:
-      - One reviewer per pull request: adr/0001-one-reviewer-per-pull-request-and-hooks-for-what-a-script-can-decide.md
+      - One reviewer per pull request, a hook for what a script can decide: adr/0001-one-reviewer-per-pull-request-and-hooks-for-what-a-script-can-decide.md
 
 theme:
   name: material
