@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "additionalContext": "This pull request is being marked ready. If its repository follows the engineering conventions and the agent engineering-conventions:convention-reviewer hasn't checked this pull request yet, run it now, once, with the pull request's number and the path of its checkout. Then fix each violation it reports, or tell the user why it doesn't apply, before the merge."
+  }
+}

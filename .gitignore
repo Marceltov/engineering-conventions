@@ -9,3 +9,4 @@ Open Design/
 .superpowers/
 docs/superpowers/
 __pycache__/
+.pytest_cache/
