@@ -53,6 +53,7 @@ They are written for people and for Claude alike: the same pages ship as a [Clau
 - [Where a repository lives](repo-setup/where-a-repo-lives.md): a named product has its own org and image namespace; new projects start under the personal account.
 - [Code worth keeping is on GitHub](repo-setup/code-worth-keeping.md): pushed to a repository, that is its backup; scratch work stays local.
 - [Architecture decisions](repo-setup/adrs.md): MADR files in `docs/adr/`.
+- [Architecture documentation](repo-setup/architecture-docs.md): arc42 as Markdown in git; a product of several repositories keeps it in an `architecture` repository.
 - [Issues, pull requests and decisions](repo-setup/issues-and-ideas.md): every idea and all work is an issue, every change a pull request that names it, what was decided an ADR.
 - [Working files of design and browser tools](repo-setup/tool-working-files.md): git-ignored everywhere; what lasts of a design is written into the docs.
 - [Closing keywords stay in their repository](repo-setup/closing-keywords.md): `Closes #n` only for the same repository; work elsewhere is listed under "Sent upstream:", never after `fixes`.
